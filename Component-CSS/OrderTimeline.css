@@ -1,0 +1,111 @@
+/* Delivery timeline: a vertical line of updates, newest on top. */
+.otl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.otl-item {
+  position: relative;
+  padding: 0 0 20px 26px;
+}
+
+/* The line between two dots. The last item has no line. */
+.otl-item::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 16px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.otl-item:last-child {
+  padding-bottom: 0;
+}
+
+.otl-item:last-child::before {
+  display: none;
+}
+
+.otl-dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.otl-item.is-active .otl-dot {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.otl-time {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.otl-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.otl-item.is-active .otl-title {
+  color: var(--primary-strong);
+}
+
+.otl-note {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.otl-image {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.otl-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Admin: remove one wrong entry. */
+.otl-remove-row {
+  margin-top: 8px;
+}
+
+.otl-remove {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--error);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.otl-remove:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.otl-remove-error {
+  display: block;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 12.5px;
+}

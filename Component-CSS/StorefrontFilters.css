@@ -1,0 +1,126 @@
+/* Storefront: filter chips above the product grid, and ad banners. */
+.store-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.store-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.store-filter-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.store-filter-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.store-filter-chip {
+  padding: 4px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.store-filter-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.store-filter-chip.is-on {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+}
+
+.store-filter-chip.is-on:hover {
+  color: #fff;
+}
+
+.store-filter-clear {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Ad banners on the home page. */
+.store-ads {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.store-ad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--primary-soft);
+}
+
+.store-ad-photo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 16 / 7;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.store-ad-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.store-ad-title {
+  margin: 0;
+  font-size: 19px;
+  color: var(--primary-strong);
+}
+
+.store-ad-text {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.store-ad-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.store-ad-button:hover {
+  background: var(--primary-strong);
+  color: #fff;
+}

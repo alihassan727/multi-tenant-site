@@ -1,0 +1,96 @@
+/* Image picker: one uploaded image, with change and remove. */
+.image-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+/* The real file input stays hidden; the buttons above open it. */
+.image-picker input[type="file"] {
+  display: none;
+}
+
+.image-picker-preview {
+  position: relative;
+  width: 160px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+}
+
+.image-picker-preview.is-wide {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 9;
+}
+
+.image-picker-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-picker-actions {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.image-picker-button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 36, 31, 0.8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.image-picker-button:hover:not(:disabled) {
+  background: var(--primary-strong);
+}
+
+.image-picker-button.is-remove:hover:not(:disabled) {
+  background: var(--error);
+}
+
+.image-picker-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.image-picker-add {
+  width: 160px;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.image-picker-add.is-wide {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 9;
+}
+
+.image-picker-add:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.image-picker-add:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

@@ -1,0 +1,375 @@
+/* Orders: list table, status pills, detail card. */
+.orders-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.orders-chip {
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.orders-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.orders-chip.is-active {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+}
+
+.orders-chip.is-active:hover {
+  color: #fff;
+}
+
+.orders-table-wrap {
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.orders-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.orders-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.orders-table tr:last-child td {
+  border-bottom: none;
+}
+
+.orders-number {
+  margin: 0;
+  font-weight: 700;
+}
+
+.orders-number-link {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.orders-number-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.orders-date {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.orders-customer {
+  margin: 0;
+  font-weight: 600;
+}
+
+.orders-contact {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.orders-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.orders-total {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Status pill, one colour per state. */
+.order-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.order-pill.is-pending {
+  background: var(--cream);
+  color: var(--cream-text);
+}
+
+.order-pill.is-confirmed {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.order-pill.is-shipped {
+  background: #eaf1f7;
+  color: #2b5170;
+}
+
+.order-pill.is-delivered {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.order-pill.is-cancelled {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.orders-empty {
+  padding: 40px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+  text-align: center;
+}
+
+.orders-empty-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.orders-empty-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Order detail ---------- */
+.order-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-block {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.order-block-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.order-info {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+.order-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.order-items th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.order-items td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.order-items tr:last-child td {
+  border-bottom: none;
+}
+
+.order-item-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.order-item-variant {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.order-item-money {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.order-total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 10px 0;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.order-status-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The steps of an order: Pending, Confirmed, Shipped, Delivered. */
+.order-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.order-step-dot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.order-step.is-done {
+  color: var(--text);
+}
+
+.order-step.is-done .order-step-dot {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.order-step.is-current {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.order-step.is-current .order-step-dot {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.order-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.order-status-actions .product-save.is-cancel {
+  background: #fff;
+  border: 1px solid var(--error-border);
+  color: var(--error);
+}
+
+.order-status-actions .product-save.is-cancel:hover:not(:disabled) {
+  background: var(--error-soft);
+}
+
+.order-status-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.orders-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 13px;
+}
+
+/* Tracking form inside the order detail: tighter than the product form. */
+.tracking-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+/* Thin line between the timeline form and the delivery date form. */
+.order-divider {
+  margin: 18px 0;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.delivery-date-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.delivery-date-form .product-field {
+  margin-bottom: 12px;
+}
+
+.delivery-date-form .product-save {
+  align-self: flex-start;
+}
+
+.tracking-form .product-field:last-of-type {
+  margin-bottom: 14px;
+}
+
+.tracking-form .product-save {
+  align-self: flex-start;
+}
+
+.orders-saved {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-sm);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .order-items th:nth-child(2),
+  .order-items td:nth-child(2) {
+    display: none;
+  }
+}

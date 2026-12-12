@@ -1,0 +1,71 @@
+/* Product gallery: big photo and small photo buttons under it. */
+.pg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pg-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  max-height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-soft);
+}
+
+/* Shrink the photo to fit, so no part of the product is cut. */
+.pg-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pg-stage.is-empty {
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pg-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pg-thumb {
+  width: 66px;
+  height: 80px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-soft);
+  cursor: pointer;
+}
+
+.pg-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pg-thumb:hover {
+  border-color: var(--border-strong);
+}
+
+.pg-thumb.is-on {
+  border-color: #f4f4f2;
+}
+
+@media (max-width: 860px) {
+  .pg-stage {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+}

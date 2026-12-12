@@ -1,0 +1,16 @@
+.caccount-card { width: calc(100% - 40px); max-width: 420px; margin: 64px auto 96px; padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm); }
+.caccount-title { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.03em; }
+.caccount-subtitle { margin: 0 0 26px; color: var(--muted); font-size: 14.5px; }
+.caccount-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+.caccount-row:last-of-type { border-bottom: none; }
+.caccount-label { color: var(--muted); font-weight: 600; }
+.caccount-value { font-weight: 700; text-align: right; word-break: break-word; }
+.caccount-logout { margin-top: 22px; width: 100%; padding: 13px 14px; border: none; border-radius: var(--radius-pill); background: var(--primary); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.caccount-logout:hover { background: var(--primary-strong); }
+.caccount-empty { text-align: center; color: var(--muted); }
+.caccount-link { color: var(--primary); font-weight: 600; text-decoration: underline; }
+@media (max-width: 520px) { .caccount-card { margin: 32px auto 56px; padding: 24px 20px; } }
+.caccount-block { margin-top: 12px; }
+.caccount-orders { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.caccount-order { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.caccount-order:last-child { border-bottom: none; }

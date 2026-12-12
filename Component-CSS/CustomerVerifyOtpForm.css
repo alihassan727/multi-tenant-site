@@ -1,0 +1,17 @@
+.cverify-card { width: calc(100% - 40px); max-width: 420px; margin: 64px auto 96px; padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm); }
+.cverify-title { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.03em; }
+.cverify-subtitle { margin: 0 0 26px; color: var(--muted); font-size: 14.5px; }
+.cverify-subtitle strong { color: var(--text); font-weight: 700; word-break: break-all; }
+.cverify-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.cverify-label { font-size: 13px; font-weight: 700; }
+.cverify-input { width: 100%; padding: 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: #fff; font-size: 22px; font-weight: 700; letter-spacing: 8px; text-align: center; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.cverify-input::placeholder { color: #cbc9bd; letter-spacing: 6px; }
+.cverify-input:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
+.cverify-button { width: 100%; padding: 13px 14px; border: none; border-radius: var(--radius-pill); background: var(--primary); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, opacity 0.15s ease; }
+.cverify-button:hover:not(:disabled) { background: var(--primary-strong); }
+.cverify-button:disabled { opacity: 0.6; cursor: not-allowed; }
+.cverify-error { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--error-border); border-radius: var(--radius-sm); background: var(--error-soft); color: var(--error); font-size: 13.5px; font-weight: 600; }
+.cverify-info { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--success-border); border-radius: var(--radius-sm); background: var(--success-soft); color: var(--success); font-size: 13.5px; font-weight: 600; }
+.cverify-footer { margin: 22px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
+.cverify-link { padding: 0; border: none; background: none; color: var(--primary); font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+@media (max-width: 520px) { .cverify-card { margin: 32px auto 56px; padding: 24px 20px; } }

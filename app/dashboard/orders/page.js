@@ -1,0 +1,145 @@
+import Link from 'next/link'
+import { requireStore } from '../../../backend/store/require-store'
+import { getOrders } from '../../../backend/order/get-orders'
+import {
+  orderStatusLabel,
+  ORDER_STATUSES,
+} from '../../../backend/order/order-status'
+import { formatPrice } from '../../../backend/product/format-price'
+import '../../../Component-CSS/Orders.css'
+
+export const metadata = {
+  title: 'Orders',
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(date)
+}
+
+export default async function OrdersPage({ searchParams }) {
+  const { store } = await requireStore()
+
+  // Only this store's orders: the helper filters by storeId.
+  const orders = await getOrders(store.id)
+
+  // Optional filter: /dashboard/orders?status=SHIPPED
+  const active =
+    typeof searchParams.status === 'string' &&
+    ORDER_STATUSES.includes(searchParams.status)
+      ? searchParams.status
+      : ''
+
+  const visible = active
+    ? orders.filter((order) => order.status === active)
+    : orders
+
+  // Count per status, for the chips.
+  const counts = orders.reduce((map, order) => {
+    map[order.status] = (map[order.status] || 0) + 1
+    return map
+  }, {})
+
+  return (
+    <>
+      <header className="dash-header">
+        <h1 className="dash-title">Orders</h1>
+        <p className="dash-sub">Every order of this store. Open one to see all details.</p>
+      </header>
+
+      <section className="dash-card">
+        <div className="orders-filter">
+          <Link
+            className={`orders-chip ${active ? '' : 'is-active'}`}
+            href="/dashboard/orders"
+          >
+            All ({orders.length})
+          </Link>
+          {ORDER_STATUSES.map((status) => (
+            <Link
+              key={status}
+              className={`orders-chip ${active === status ? 'is-active' : ''}`}
+              href={`/dashboard/orders?status=${status}`}
+            >
+              {orderStatusLabel(status)} ({counts[status] || 0})
+            </Link>
+          ))}
+        </div>
+
+        {visible.length ? (
+          <div className="orders-table-wrap">
+            <table className="orders-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th aria-label="Actions" />
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map((order) => {
+                  const pieces = order.items.reduce(
+                    (sum, item) => sum + item.quantity,
+                    0
+                  )
+
+                  return (
+                    <tr key={order.id}>
+                      <td>
+                        <Link
+                          className="orders-number-link"
+                          href={`/dashboard/orders/${order.id}`}
+                        >
+                          #{order.orderNumber}
+                        </Link>
+                        <p className="orders-date">{formatDate(order.createdAt)}</p>
+                      </td>
+                      <td>
+                        <p className="orders-customer">{order.customerName}</p>
+                        <p className="orders-contact">{order.customerPhone}</p>
+                      </td>
+                      <td>{pieces}</td>
+                      <td className="orders-total">{formatPrice(order.total)}</td>
+                      <td>
+                        <span
+                          className={`order-pill is-${order.status.toLowerCase()}`}
+                        >
+                          {orderStatusLabel(order.status)}
+                        </span>
+                      </td>
+                      <td>
+                        <Link
+                          className="orders-link"
+                          href={`/dashboard/orders/${order.id}`}
+                        >
+                          View
+                        </Link>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="orders-empty">
+            <p className="orders-empty-title">
+              {active ? 'No orders with this status' : 'No orders yet'}
+            </p>
+            <p className="orders-empty-text">
+              {active
+                ? 'Pick another status, or show all orders.'
+                : 'Orders will appear here when customers buy from your store.'}
+            </p>
+          </div>
+        )}
+      </section>
+    </>
+  )
+}

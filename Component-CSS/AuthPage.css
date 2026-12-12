@@ -1,0 +1,345 @@
+/* Login and signup pages only.
+   Flat dark page, underlined fields, no card box, no glass.
+   The tilted outlines on the right are decoration only. */
+
+.auth-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Two thin tilted frames, far right on wide screens. */
+.auth-shell::before,
+.auth-shell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(125, 240, 180, 0.18);
+}
+
+.auth-shell::before {
+  top: 12%;
+  right: -140px;
+  width: 360px;
+  height: 360px;
+  border-radius: 30px;
+  transform: rotate(16deg);
+}
+
+.auth-shell::after {
+  top: 52%;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 22px;
+  transform: rotate(-12deg);
+}
+
+/* ---------- Form column ---------- */
+.auth-shell .login-card,
+.auth-shell .signup-card {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 84px auto 120px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-shell .login-title,
+.auth-shell .signup-title {
+  margin: 0 0 10px;
+  color: var(--h-text);
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.auth-shell .login-subtitle,
+.auth-shell .signup-subtitle {
+  margin: 0 0 34px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--h-line);
+  color: var(--h-muted);
+  font-size: 14.5px;
+}
+
+.auth-shell .login-field,
+.auth-shell .signup-field {
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.auth-shell .login-label,
+.auth-shell .signup-label {
+  color: var(--h-mint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Line only under the field, so the page stays open and flat. */
+.auth-shell .login-input,
+.auth-shell .signup-input {
+  width: 100%;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--h-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--h-text);
+  font-size: 16px;
+  transition: border-color 0.18s ease;
+}
+
+.auth-shell .login-input::placeholder,
+.auth-shell .signup-input::placeholder {
+  color: #55645e;
+}
+
+.auth-shell .login-input:-webkit-autofill,
+.auth-shell .signup-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--h-text);
+  box-shadow: 0 0 0 1000px var(--h-bg) inset;
+}
+
+.auth-shell .login-input:focus,
+.auth-shell .signup-input:focus {
+  outline: none;
+  border-bottom-color: var(--h-mint);
+  box-shadow: none;
+}
+
+/* Room for the Show / Hide text on the password line. */
+.auth-shell .password-input {
+  padding-right: 62px;
+}
+
+/* Show / Hide sits on the line, no pill. */
+.auth-shell .password-toggle {
+  right: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--h-mint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.auth-shell .password-toggle:hover {
+  color: var(--h-text);
+}
+
+.auth-shell .login-button,
+.auth-shell .signup-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--h-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-shell .login-button:hover:not(:disabled),
+.auth-shell .signup-button:hover:not(:disabled) {
+  background: var(--h-mint);
+}
+
+.auth-shell .login-error,
+.auth-shell .signup-error {
+  margin: 0 0 20px;
+  padding: 10px 0 10px 12px;
+  border: 0;
+  border-left: 2px solid #ff8a76;
+  border-radius: 0;
+  background: transparent;
+  color: #ffb4a8;
+  font-weight: 600;
+}
+
+.auth-shell .login-footer,
+.auth-shell .signup-footer {
+  margin: 26px 0 0;
+  color: var(--h-muted);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.auth-shell .login-footer a,
+.auth-shell .signup-footer a {
+  color: var(--h-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-shell .login-footer a:hover,
+.auth-shell .signup-footer a:hover {
+  color: var(--h-mint);
+}
+
+/* ---------- Email code card (verify-otp) ---------- */
+.auth-shell .verify-card {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 84px auto 120px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-shell .verify-title {
+  margin: 0 0 10px;
+  color: var(--h-text);
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.auth-shell .verify-subtitle {
+  margin: 0 0 34px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--h-line);
+  color: var(--h-muted);
+  font-size: 14.5px;
+}
+
+.auth-shell .verify-subtitle strong {
+  color: var(--h-text);
+  font-weight: 700;
+}
+
+.auth-shell .verify-subtitle a {
+  color: var(--h-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-shell .verify-field {
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.auth-shell .verify-label {
+  color: var(--h-mint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Big code input, line only under it. */
+.auth-shell .verify-input {
+  width: 100%;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--h-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--h-text);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 10px;
+  text-align: left;
+  transition: border-color 0.18s ease;
+}
+
+.auth-shell .verify-input::placeholder {
+  color: #55645e;
+  letter-spacing: 8px;
+}
+
+.auth-shell .verify-input:focus {
+  outline: none;
+  border-bottom-color: var(--h-mint);
+  box-shadow: none;
+}
+
+.auth-shell .verify-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--h-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-shell .verify-button:hover:not(:disabled) {
+  background: var(--h-mint);
+}
+
+.auth-shell .verify-error,
+.auth-shell .verify-info {
+  margin: 0 0 20px;
+  padding: 10px 0 10px 12px;
+  border: 0;
+  border-left: 2px solid #ff8a76;
+  border-radius: 0;
+  background: transparent;
+  color: #ffb4a8;
+  font-weight: 600;
+}
+
+.auth-shell .verify-info {
+  border-left-color: var(--h-mint);
+  color: var(--h-mint);
+}
+
+.auth-shell .verify-footer {
+  margin: 26px 0 0;
+  color: var(--h-muted);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.auth-shell .verify-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--h-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-shell .verify-link:hover {
+  color: var(--h-mint);
+}
+
+@media (max-width: 900px) {
+  .auth-shell::before,
+  .auth-shell::after {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-shell .login-card,
+  .auth-shell .signup-card,
+  .auth-shell .verify-card {
+    margin: 44px auto 72px;
+  }
+
+  .auth-shell .verify-input {
+    font-size: 22px;
+    letter-spacing: 7px;
+  }
+}

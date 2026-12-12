@@ -1,0 +1,21 @@
+/* Store logo: text mark or image. Size and colors come from the database. */
+.store-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  line-height: 1;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.store-logo-text {
+  text-align: center;
+}
+
+.store-logo-image {
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: #fff;
+}

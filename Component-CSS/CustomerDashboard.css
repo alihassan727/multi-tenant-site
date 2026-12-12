@@ -1,0 +1,528 @@
+/* Customer account dashboard: side menu, cards, orders, tracking, reviews, tickets. */
+
+.caccount-shell {
+  max-width: 1000px;
+}
+
+.cdash {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.cdash-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cdash-nav {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.cdash-nav-link {
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cdash-nav-link:hover {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.cdash-nav-link.is-active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.cdash-card {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.cdash-title {
+  margin: 0 0 6px;
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+
+.cdash-subtitle {
+  margin: 0 0 12px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.cdash-text {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cdash-muted {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.cdash-link {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.cdash-link:hover {
+  text-decoration: underline;
+}
+
+.cdash-more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+.cdash-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px;
+}
+
+.cdash-row:last-of-type {
+  border-bottom: none;
+}
+
+.cdash-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cdash-value {
+  font-weight: 700;
+  text-align: right;
+  word-break: break-word;
+}
+
+.cdash-hint {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---------- Numbers ---------- */
+.cdash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cdash-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card-soft);
+  color: var(--text);
+}
+
+.cdash-stat:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.cdash-stat-number {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+
+.cdash-stat-label {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- Orders ---------- */
+.cdash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cdash-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.cdash-order:last-child {
+  border-bottom: none;
+}
+
+.cdash-order.is-stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.cdash-order-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cdash-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cdash-order-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cdash-order-number {
+  font-weight: 700;
+}
+
+.cdash-order-total {
+  font-weight: 700;
+}
+
+.cdash-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cdash-pill.is-closed {
+  background: var(--card-soft);
+  color: var(--muted);
+}
+
+/* ---------- Tracking ---------- */
+.cdash-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cdash-track {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+}
+
+.cdash-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cdash-track-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.cdash-track-line {
+  margin: 2px 0;
+  font-size: 13.5px;
+}
+
+/* Timeline inside a tracking card. */
+.cdash-timeline {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.cdash-steps {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 6px 14px;
+  margin: 12px 0 8px;
+  padding: 0;
+}
+
+.cdash-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cdash-step-dot {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.cdash-step.is-done {
+  color: var(--primary-strong);
+}
+
+.cdash-step.is-done .cdash-step-dot {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+/* ---------- Reviews ---------- */
+.cdash-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cdash-review-item {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+}
+
+.cdash-review-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cdash-thumb {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: var(--radius);
+  object-fit: cover;
+  background: var(--card);
+}
+
+.cdash-thumb.is-empty {
+  border: 1px solid var(--border);
+  background-image: radial-gradient(#e3ddcd 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.cdash-stars {
+  color: var(--primary);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.creview-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.creview-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.creview-star {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: var(--border-strong);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.creview-star.is-on {
+  color: var(--primary);
+}
+
+.creview-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.creview-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.creview-submit {
+  align-self: flex-start;
+}
+
+/* ---------- Forms and tickets ---------- */
+.cticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cdash-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cdash-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.cdash-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.cdash-button {
+  align-self: flex-start;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cdash-button:hover {
+  background: var(--primary-strong);
+}
+
+.cdash-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.cdash-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.cdash-saved {
+  margin: 0;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cdash-ticket {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cdash-ticket:last-child {
+  border-bottom: none;
+}
+
+.cdash-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cdash-ticket-subject {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.cdash-reply {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.cdash-reply-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .cdash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cdash-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cdash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .cdash-card {
+    padding: 18px;
+  }
+
+  .cdash-order {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

@@ -1,0 +1,163 @@
+/* Dashboard overview: number cards and the recent orders list.
+   Flat panels, thin borders, no decoration. */
+.ov-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ov-stat {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.ov-stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ov-stat-value {
+  margin: 8px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+
+.ov-stat-hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Store card sits under the recent orders. */
+.ov-store {
+  margin-top: 16px;
+}
+
+.ov-card {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.ov-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ov-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ov-card-link {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ov-orders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ov-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ov-order:last-child {
+  border-bottom: none;
+}
+
+.ov-order-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+  color: var(--text);
+}
+
+.ov-order-main:hover {
+  color: var(--text);
+}
+
+.ov-order-main:hover .ov-order-customer {
+  text-decoration: underline;
+}
+
+.ov-order-number {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-order-customer {
+  font-weight: 500;
+}
+
+.ov-order-meta {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ov-order-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ov-order-total {
+  font-weight: 600;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ov-empty {
+  margin: 0;
+  padding: 24px 0 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+@media (max-width: 520px) {
+  .ov-order {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .ov-card {
+    padding: 16px;
+  }
+}

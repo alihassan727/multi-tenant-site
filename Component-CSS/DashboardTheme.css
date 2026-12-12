@@ -1,0 +1,289 @@
+/* Admin panel theme.
+   Flat dark surfaces, one green accent, square corners.
+   No shadows, no blur, no movement: it should read like a real tool. */
+
+.dash {
+  /* Panel palette: near-neutral dark, only a hint of green. */
+  --bg: #0c0e0d;
+  --card: #151917;
+  --card-soft: #101312;
+  --border: #262b29;
+  --border-strong: #333a37;
+
+  --text: #e9edeb;
+  --muted: #939c98;
+
+  --primary: #2a8768;
+  /* Used as text color inside the panel, so it must stay light. */
+  --primary-strong: #9ed7bd;
+  --primary-soft: #17201d;
+  --brand-gradient: none;
+
+  --cream: #2a2410;
+  --cream-text: #ffd166;
+
+  --error: #ff8a76;
+  --error-soft: #2a1411;
+  --error-border: #5a2a24;
+  --success: #6fe0a4;
+  --success-soft: #12301f;
+  --success-border: #1f4a37;
+
+  /* Square corners and no depth. */
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-lg: 9px;
+  --radius-pill: 7px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --ring: 0 0 0 2px rgba(36, 143, 108, 0.45);
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The page body is cream by default. */
+body:has(.dash) {
+  background-color: #0c0e0d;
+  background-image: none;
+}
+
+/* Anything with a shadow or a lift becomes flat. */
+.dash .dash-card,
+.dash .ov-card,
+.dash .ov-stat,
+.dash .product-form {
+  box-shadow: none;
+}
+
+.dash .dash-card:hover,
+.dash .ov-card:hover,
+.dash .ov-stat:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Sidebar reads as a separate panel ---------- */
+.dash .sidebar {
+  background: #0f1211;
+}
+
+.dash .sidebar-link {
+  transition: none;
+}
+
+.dash .sidebar-link:hover {
+  transform: none;
+  background: var(--card);
+}
+
+.dash .sidebar-link.is-active {
+  background: var(--primary-soft);
+  color: #a9d9c2;
+}
+
+.dash .sidebar-store {
+  background: var(--card);
+}
+
+/* ---------- Form fields ---------- */
+.dash
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not(
+        [type="range"]
+      ):not([type="file"]),
+    select,
+    textarea
+  ) {
+  border-color: var(--border-strong);
+  background: var(--card-soft);
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+
+.dash ::placeholder {
+  color: #5f6f68;
+}
+
+.dash option {
+  background: var(--card);
+  color: var(--text);
+}
+
+.dash :is(input, select, textarea):focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* ---------- Buttons ---------- */
+.dash .dash-button {
+  border-color: var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+}
+
+.dash .dash-button:hover {
+  border-color: var(--border-strong);
+  background: var(--card-soft);
+  color: var(--text);
+}
+
+.dash .dash-button-primary,
+.dash .dash-button-primary:hover {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+}
+
+.dash .dash-button-primary:hover {
+  background: #246f56;
+}
+
+.dash .sidebar-logout {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.dash .sidebar-logout:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+/* Filter chips were white cards; now flat outlines. */
+.dash .products-chip {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+}
+
+.dash .products-chip:hover {
+  color: var(--text);
+}
+
+.dash .products-chip.is-active {
+  border-color: var(--border-strong);
+  background: var(--card-soft);
+  color: var(--text);
+}
+
+/* ---------- Small switches and icon buttons ---------- */
+.dash .logo-editor-tabs,
+.dash .logo-editor-segment {
+  background: var(--card-soft);
+}
+
+.dash .feature-remove {
+  background: transparent;
+}
+
+/* ---------- Accent text: only the store address keeps the tint ---------- */
+.dash .dash-store-address {
+  color: #a9d9c2;
+}
+
+.dash .ov-card-link,
+.dash .ov-order-number {
+  color: var(--text);
+}
+
+/* Plain links are readable on dark, but names stay calm. */
+.dash a {
+  color: #9ed7bd;
+}
+
+.dash a:hover {
+  color: #c6e7d7;
+}
+
+.dash .sidebar-link {
+  color: var(--muted);
+}
+
+.dash .sidebar-link.is-active {
+  color: #a9d9c2;
+}
+
+.dash .ov-order-main {
+  color: var(--text);
+}
+
+.dash .products-name,
+.dash .products-name:hover {
+  color: var(--text);
+}
+
+.dash .products-name:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Status badges: quiet, not pastel ---------- */
+.dash .ov-pill,
+.dash .products-status,
+.dash .order-pill {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.dash .ov-pill.is-pending,
+.dash .order-pill.is-pending {
+  border-color: #4a3c14;
+  background: #2a2410;
+  color: #ffd166;
+}
+
+.dash .ov-pill.is-confirmed,
+.dash .order-pill.is-confirmed {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.dash .ov-pill.is-shipped,
+.dash .order-pill.is-shipped {
+  border-color: #24374a;
+  background: #12202e;
+  color: #8ec5ff;
+}
+
+.dash .ov-pill.is-delivered,
+.dash .order-pill.is-delivered,
+.dash .products-status.is-on {
+  border-color: #2b3a33;
+  background: transparent;
+  color: #9fc4b1;
+}
+
+.dash .ov-pill.is-cancelled,
+.dash .order-pill.is-cancelled {
+  border-color: var(--error-border);
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.dash .products-status.is-off {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ---------- Timeline dots ---------- */
+.dash .order-step-dot {
+  background: var(--card);
+}
+
+.dash .order-status-actions .product-save.is-cancel {
+  background: transparent;
+}
+
+/* ---------- Headings: small, quiet section titles ---------- */
+.dash .ov-card-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

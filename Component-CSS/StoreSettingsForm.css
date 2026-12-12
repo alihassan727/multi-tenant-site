@@ -1,0 +1,33 @@
+/* Settings page: reuse the create-store form look inside the panel. */
+.settings-panel .store-form-card {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Read-only store address. */
+.settings-address {
+  padding: 11px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.settings-saved {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-sm);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 13.5px;
+  font-weight: 600;
+}

@@ -1,0 +1,354 @@
+/* Dark theme for the other customer pages: products list, product, cart,
+   checkout, account, order, login, signup and verify.
+   They read the shared tokens, so one block of values makes them all dark.
+   Flat: no shadows, small corners, no glass. */
+
+.storefront {
+  --bg: #0b0c0b;
+  --card: #131413;
+  --card-soft: #171817;
+  --border: #262725;
+  --border-strong: #343631;
+  --text: #f4f4f2;
+  --muted: #979b96;
+  --primary: #a9d9c2;
+  --primary-strong: #dcf3e6;
+  --primary-soft: #1c2420;
+  --cream: #1c1d1b;
+  --cream-text: #dededb;
+  --error: #ff9c8a;
+  --error-soft: #2a1715;
+  --error-border: #4a2620;
+  --success: #8fd9b4;
+  --success-soft: #13261e;
+  --success-border: #21453a;
+  --ring: 0 0 0 3px rgba(169, 217, 194, 0.14);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --radius-sm: 4px;
+  --radius: 5px;
+  --radius-lg: 6px;
+  --radius-pill: 6px;
+}
+
+/* Containers that used a page width on a light page: full width now,
+   the cards below center themselves. */
+.storefront .storefront-shell,
+.storefront .caccount-shell {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Cards ---------- */
+.storefront .checkout-card,
+.storefront .cart-card,
+.storefront .cart-empty,
+.storefront .cdash-card,
+.storefront .caccount-card,
+.storefront .cverify-card,
+.storefront .sfo-card,
+.storefront .sfp-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: none;
+}
+
+.storefront .cart-card,
+.storefront .cart-empty,
+.storefront .checkout-card {
+  margin: 34px auto 90px;
+}
+
+/* ---------- Fields ---------- */
+.storefront input,
+.storefront textarea,
+.storefront select {
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: #101110;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.storefront input::placeholder,
+.storefront textarea::placeholder {
+  color: #5f6660;
+}
+
+.storefront input:focus,
+.storefront textarea:focus,
+.storefront select:focus {
+  outline: none;
+  border-color: #4a5f54;
+  box-shadow: none;
+}
+
+/* Light button with dark text. Reads well on the dark page. */
+.storefront .cart-button,
+.storefront .checkout-button,
+.storefront .cdash-button,
+.storefront .caccount-logout,
+.storefront .clogin-button,
+.storefront .csignup-button,
+.storefront .cverify-button,
+.storefront .sfp-add-button {
+  border: 0;
+  border-radius: 5px;
+  background: #f4f4f2;
+  color: #0b0c0b;
+  font-weight: 600;
+}
+
+.storefront .cart-button:hover,
+.storefront .checkout-button:hover,
+.storefront .cdash-button:hover,
+.storefront .caccount-logout:hover,
+.storefront .clogin-button:hover:not(:disabled),
+.storefront .csignup-button:hover:not(:disabled),
+.storefront .cverify-button:hover:not(:disabled),
+.storefront .sfp-add-button:hover:not(:disabled) {
+  background: #ffffff;
+  color: #0b0c0b;
+}
+
+.storefront .cdash-link,
+.storefront .caccount-link,
+.storefront .sfo-back:hover {
+  color: var(--primary-strong);
+}
+
+/* ---------- Cart ---------- */
+.storefront .cart-title,
+.storefront .checkout-title,
+.storefront .caccount-title {
+  color: var(--text);
+}
+
+.storefront .cart-item-photo,
+.storefront .cart-item-media img {
+  border: 1px solid var(--border);
+}
+
+/* ---------- Account ---------- */
+.storefront .cdash {
+  max-width: 1080px;
+  margin: 28px auto 90px;
+  padding: 0 28px;
+}
+
+.storefront .cdash-nav {
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: none;
+}
+
+.storefront .cdash-nav-link.is-active {
+  background: #f4f4f2;
+  color: #0b0c0b;
+}
+
+.storefront .cdash-stat {
+  background: var(--card-soft);
+}
+
+.storefront .cdash-thumb.is-empty {
+  background-image: none;
+  border: 1px solid var(--border);
+}
+
+.storefront .caccount-shell > .cdash-card {
+  width: calc(100% - 48px);
+  max-width: 640px;
+  margin: 60px auto 90px;
+}
+
+/* ---------- Order ---------- */
+.storefront .sfo-card {
+  width: calc(100% - 48px);
+  max-width: 860px;
+  margin: 34px auto 90px;
+}
+
+.storefront .sfo-table th,
+.storefront .sfo-table td {
+  border-color: var(--border);
+}
+
+/* ---------- Product ---------- */
+/* The page CSS (StorefrontProduct.css) owns the layout and spacing.
+   Only the values shared with the other pages are set here. */
+.storefront .sfp-chip,
+.storefront .sfp-stock {
+  border-radius: 4px;
+}
+
+.storefront .sfp-price {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Login, signup, verify ---------- */
+/* Same idea as the admin login: open page, underline fields, no card. */
+.storefront .clogin-card,
+.storefront .csignup-card,
+.storefront .cverify-card {
+  width: calc(100% - 48px);
+  max-width: 420px;
+  margin: 78px auto 110px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.storefront .clogin-title,
+.storefront .csignup-title,
+.storefront .cverify-title {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(30px, 4.6vw, 40px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.storefront .clogin-subtitle,
+.storefront .csignup-subtitle,
+.storefront .cverify-subtitle {
+  margin: 0 0 34px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.storefront .clogin-field,
+.storefront .csignup-field,
+.storefront .cverify-field {
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.storefront .clogin-label,
+.storefront .csignup-label,
+.storefront .cverify-label {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.storefront .clogin-input,
+.storefront .csignup-input,
+.storefront .cverify-input {
+  width: 100%;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.storefront .clogin-input:focus,
+.storefront .csignup-input:focus,
+.storefront .cverify-input:focus {
+  border-bottom-color: var(--primary-strong);
+  box-shadow: none;
+}
+
+.storefront .cverify-input {
+  padding: 12px 2px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.storefront .clogin-input:-webkit-autofill,
+.storefront .csignup-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px #0b0c0b inset;
+}
+
+/* Show / Hide sits on the line, no pill. */
+.storefront .password-input {
+  padding-right: 62px;
+}
+
+.storefront .password-toggle {
+  right: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.storefront .password-toggle:hover {
+  border: 0;
+  color: var(--text);
+}
+
+.storefront .clogin-button,
+.storefront .csignup-button,
+.storefront .cverify-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px 14px;
+  font-size: 15px;
+}
+
+.storefront .clogin-error,
+.storefront .csignup-error,
+.storefront .cverify-error {
+  margin: 0 0 20px;
+  padding: 10px 0 10px 12px;
+  border: 0;
+  border-left: 2px solid #ff8a76;
+  border-radius: 0;
+  background: transparent;
+  color: #ffb4a8;
+  font-weight: 600;
+}
+
+.storefront .clogin-footer,
+.storefront .csignup-footer,
+.storefront .cverify-footer {
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.storefront .clogin-footer a,
+.storefront .csignup-footer a,
+.storefront .cverify-footer a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.storefront .clogin-footer a:hover,
+.storefront .csignup-footer a:hover,
+.storefront .cverify-footer a:hover {
+  color: var(--primary-strong);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .storefront .cdash {
+    padding: 0 18px;
+  }
+
+}

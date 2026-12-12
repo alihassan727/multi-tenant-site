@@ -1,0 +1,595 @@
+/* Main site home page (only the root domain, e.g. localhost:3000).
+   Dark paper with a deep green accent. The storefront keeps its own theme. */
+
+/* Base dark colors come from DarkPage.css (.dark-shell).
+   The green glow is for this page only. */
+.home {
+  --h-bg: #070b09;
+
+  padding-bottom: 96px;
+  background-color: #070b09;
+  background-image: radial-gradient(
+      900px 520px at 12% -8%,
+      rgba(46, 160, 112, 0.28) 0%,
+      rgba(46, 160, 112, 0) 62%
+    ),
+    radial-gradient(
+      760px 480px at 96% 4%,
+      rgba(125, 240, 180, 0.1) 0%,
+      rgba(125, 240, 180, 0) 60%
+    );
+  background-repeat: no-repeat;
+}
+
+.home-shell {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ---------- Hero ---------- */
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 40px;
+  padding: 78px 0 24px;
+}
+
+.home-hero-copy {
+  min-width: 0;
+}
+
+.home-title {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 5.4vw, 68px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.home-text {
+  max-width: 470px;
+  margin: 0 0 30px;
+  color: var(--h-muted);
+  font-size: 17px;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border: 1px solid var(--h-line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--h-text);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease,
+    color 0.15s ease, transform 0.15s ease;
+}
+
+.home-button:hover {
+  border-color: var(--h-mint);
+  color: var(--h-mint);
+  transform: translateY(-1px);
+}
+
+.home-button-primary {
+  border-color: transparent;
+  background: #fff;
+  color: var(--h-ink);
+}
+
+.home-button-primary:hover {
+  border-color: transparent;
+  background: var(--h-mint);
+  color: var(--h-ink);
+}
+
+.home-signed-in {
+  margin: 0;
+  color: var(--h-muted);
+  font-size: 13px;
+}
+
+/* ---------- Tilted label blocks (decoration) ---------- */
+.home-blocks {
+  position: relative;
+  min-height: 420px;
+}
+
+.home-block {
+  position: absolute;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: var(--h-ink);
+  font-size: clamp(16px, 1.9vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.9);
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.2s ease;
+}
+
+.home-block:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.home-block.is-cream {
+  --r: -8deg;
+  top: 4%;
+  left: 4%;
+  background: #e7e0d0;
+}
+
+.home-block.is-pink {
+  --r: 5deg;
+  top: 34%;
+  left: 0;
+  background: #ffb8e0;
+}
+
+.home-block.is-orange {
+  --r: -4deg;
+  top: 63%;
+  left: 8%;
+  background: #ff7a4d;
+}
+
+.home-block.is-blue {
+  --r: 8deg;
+  top: 15%;
+  left: 52%;
+  background: #5b7bff;
+  color: #fff;
+}
+
+.home-block.is-green {
+  --r: -9deg;
+  top: 45%;
+  left: 44%;
+  background: #b6f36b;
+}
+
+.home-block.is-mint {
+  --r: 4deg;
+  top: 75%;
+  left: 48%;
+  background: var(--h-mint);
+}
+
+/* ---------- Big numbers ---------- */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 44px;
+  padding-top: 30px;
+  border-top: 1px solid var(--h-line);
+}
+
+.home-stat-label {
+  margin: 0 0 14px;
+  color: var(--h-mint);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.home-stat-value {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(46px, 6vw, 74px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.home-stat-text {
+  margin: 0;
+  max-width: 300px;
+  color: var(--h-muted);
+  font-size: 14px;
+}
+
+/* ---------- How it works ---------- */
+.home-how {
+  margin-top: 92px;
+}
+
+.home-section-head {
+  margin-bottom: 26px;
+}
+
+.home-section-label {
+  margin: 0 0 8px;
+  color: var(--h-mint);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.home-section-title {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-step {
+  padding: 24px;
+  border: 1px solid var(--h-line);
+  border-radius: var(--radius-lg);
+  background: var(--h-card);
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.home-step:hover {
+  border-color: rgba(125, 240, 180, 0.35);
+  background: var(--h-card-soft);
+  transform: translateY(-3px);
+}
+
+.home-step-number {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--h-mint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.home-step-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.home-step-text {
+  margin: 0;
+  color: var(--h-muted);
+  font-size: 14px;
+}
+
+/* ---------- Closing band ---------- */
+.home-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: 32px;
+  margin-top: 92px;
+  padding: 38px;
+  border: 1px solid rgba(125, 240, 180, 0.16);
+  border-radius: 26px;
+  background: linear-gradient(140deg, #124634 0%, #08120e 72%);
+}
+
+.home-cta-label {
+  margin: 0 0 10px;
+  color: var(--h-mint);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.home-cta-title {
+  margin: 0 0 12px;
+  max-width: 520px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.home-cta-text {
+  margin: 0;
+  max-width: 460px;
+  color: var(--h-muted);
+  font-size: 14.5px;
+}
+
+.home-cta-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Small prompt pill, only for the look of the section. */
+.home-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--h-line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--h-muted);
+  font-size: 12.5px;
+}
+
+.home-prompt-dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.home-prompt-dots i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.home-prompt-dots i:nth-child(1) {
+  background: #ffb8e0;
+}
+
+.home-prompt-dots i:nth-child(2) {
+  background: var(--h-mint);
+}
+
+.home-prompt-dots i:nth-child(3) {
+  background: #e7e0d0;
+}
+
+.home-prompt-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-prompt-text b {
+  color: var(--h-text);
+  font-weight: 600;
+}
+
+.home-prompt-icon {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ---------- Signed-in store panel ---------- */
+.home-panel {
+  margin: 72px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--h-line);
+  border-radius: var(--radius-lg);
+  background: var(--h-card);
+}
+
+.home-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--h-line);
+  background: var(--h-card-soft);
+}
+
+.home-panel-label {
+  margin: 0;
+  color: var(--h-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-panel-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 22px;
+}
+
+.home-store-body {
+  min-width: 0;
+}
+
+.home-store-name {
+  margin: 0;
+  font-size: 22px;
+}
+
+.home-store-address {
+  margin: 2px 0 4px;
+  color: var(--h-mint);
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.home-panel-text {
+  margin: 0;
+  padding: 0 22px 4px;
+  color: var(--h-muted);
+  font-size: 14.5px;
+}
+
+.home-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 22px 22px;
+}
+
+/* ---------- Entrance (CSS only) ---------- */
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The hero is on screen at once, so it comes in on page load. */
+.home-hero-copy > * {
+  animation: home-rise 0.6s ease backwards;
+}
+
+.home-title {
+  animation-delay: 0.1s;
+}
+
+.home-text {
+  animation-delay: 0.18s;
+}
+
+.home-actions {
+  animation-delay: 0.26s;
+}
+
+/* Scroll reveal. ScrollReveal.js adds .is-shown when the element
+   enters the screen, so it fades up once and stays. */
+/* `translate` is used instead of `transform`, so a card can still
+   lift on hover while it fades in. */
+.home.reveal-on [data-reveal] {
+  opacity: 0;
+  translate: 0 30px;
+  transition: opacity 0.75s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.home.reveal-on [data-reveal].is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Neighbours follow one after another, so the row feels smooth.
+   Only opacity and translate wait; hover stays instant. */
+.home.reveal-on .home-stats .home-stat:nth-child(2),
+.home.reveal-on .home-steps .home-step:nth-child(2) {
+  transition-delay: 0.1s, 0.1s, 0s, 0s, 0s;
+}
+
+.home.reveal-on .home-stats .home-stat:nth-child(3),
+.home.reveal-on .home-steps .home-step:nth-child(3) {
+  transition-delay: 0.2s, 0.2s, 0s, 0s, 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-copy > * {
+    animation: none;
+  }
+
+  .home.reveal-on [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .home-step:hover,
+  .home-button:hover,
+  .home-block:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 52px;
+  }
+
+  .home-blocks {
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .home-block {
+    position: static;
+    transform: rotate(var(--r, 0deg));
+  }
+
+  .home-stats {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .home-stat {
+    padding-top: 18px;
+    border-top: 1px solid var(--h-line);
+  }
+
+  .home-stat:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .home-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-cta {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-title {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .home-text {
+    font-size: 15.5px;
+  }
+
+  .home-actions .home-button {
+    width: 100%;
+  }
+
+  .home-stat-value {
+    font-size: 46px;
+  }
+
+  .home-cta {
+    padding: 24px 20px;
+  }
+
+  .home-panel-body {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .home-store-name {
+    font-size: 19px;
+  }
+}

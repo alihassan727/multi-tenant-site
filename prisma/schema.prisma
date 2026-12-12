@@ -1,0 +1,417 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Logo can be written text or an image.
+enum LogoType {
+  TEXT
+  IMAGE
+}
+
+// Where an order stands in the shop.
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+// Where a support ticket stands.
+enum TicketStatus {
+  OPEN
+  CLOSED
+}
+
+// Why a product's stock changed.
+// MANUAL = the admin typed a new number. SALE = an order took pieces.
+// CANCEL = a cancelled order gave the pieces back.
+enum StockMoveType {
+  MANUAL
+  SALE
+  CANCEL
+}
+
+// App data for a Supabase auth user. id = the auth user's uuid.
+model Profile {
+  id        String   @id
+  fullName  String
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  store Store?
+}
+
+// A customer who buys from ONE store. Separate from Profile (store owners).
+// authUserId is the Supabase auth user id; one auth user can be a customer
+// of many stores, each with its own Customer row.
+model Customer {
+  id         String   @id @default(cuid())
+  storeId    String
+  store      Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  authUserId String
+  fullName   String
+  email      String
+  phone      String?
+  orders     Order[]
+  reviews    Review[]
+  tickets    Ticket[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // One account per auth user per store.
+  @@unique([storeId, authUserId])
+  // One account per email per store.
+  @@unique([storeId, email])
+  @@index([storeId])
+  @@index([authUserId])
+}
+
+// One store per user. Store.id is the tenant id (storeId) for future tables.
+model Store {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  name           String
+  description    String?
+  logoType       LogoType @default(TEXT)
+  logoText       String?
+  logoFont       String?
+  logoColor      String?
+  logoBackground String?
+  logoShape      String?
+  logoImageUrl   String?
+  // Home page hero. Empty fields show a plain store header instead.
+  heroTitle       String?
+  heroSubtitle    String?
+  heroImageUrl    String?
+  heroButtonLabel String?
+  heroButtonHref  String?
+  ownerId        String   @unique
+  owner          Profile  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  products       Product[]
+  categories     Category[]
+  orders         Order[]
+  stockMoves     StockMove[]
+  features       StoreFeature[]
+  sales          Sale[]
+  filters        Filter[]
+  ads            Advertisement[]
+  customers      Customer[]
+  reviews        Review[]
+  tickets        Ticket[]
+  trackingEvents OrderTrackingEvent[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// A product that belongs to ONE store.
+// price is saved in paisa (integer), so 1200.50 is 120050. No decimal errors.
+model Product {
+  id          String   @id @default(cuid())
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  price       Int
+  stock       Int      @default(0)
+  // Cover image = the first gallery image. Kept for simple lists.
+  imageUrl    String?
+  // Optional: the product can sit in one category of the same store.
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  images       ProductImage[]
+  options      ProductOption[]
+  orderItems   OrderItem[]
+  stockMoves   StockMove[]
+  filterValues ProductFilterValue[]
+  reviews      Review[]
+
+  // Every product list filters by storeId, so index it.
+  @@index([storeId])
+  @@index([categoryId])
+}
+
+// A group of products inside ONE store, for example "Shoes" or "Phones".
+// The admin names the categories; nothing is fixed.
+model Category {
+  id        String   @id @default(cuid())
+  storeId   String
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name      String
+  position  Int      @default(0)
+  // A featured category gets a card on the store home page.
+  featured           Boolean @default(false)
+  featuredImageUrl   String?
+  createdAt DateTime @default(now())
+
+  products Product[]
+
+  // Same name twice in one store is not allowed. Another store can use it.
+  @@unique([storeId, name])
+  @@index([storeId])
+}
+
+// One photo of a product. A product can have up to 5.
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  position  Int     @default(0)
+
+  @@index([productId])
+}
+
+// A choice the admin defines, for any kind of product.
+// Example names: Size, Color, Material, Storage. Nothing is fixed.
+model ProductOption {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  position  Int      @default(0)
+  values    ProductOptionValue[]
+
+  @@index([productId])
+}
+
+// One value of an option. Example: Size -> Small, Size -> Large.
+model ProductOptionValue {
+  id       String        @id @default(cuid())
+  optionId String
+  option   ProductOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  label    String
+  position Int           @default(0)
+
+  @@index([optionId])
+}
+
+// A customer order of one store.
+// Money is in paisa. The status shows where the order is.
+model Order {
+  id            String      @id @default(cuid())
+  storeId       String
+  store         Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  customerId    String?
+  customer      Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderNumber   Int
+  customerName  String
+  customerPhone String
+  customerEmail String?
+  address       String
+  note          String?
+  subtotal      Int
+  total         Int
+  status        OrderStatus @default(PENDING)
+  // The day the shop expects to deliver. Shown to the customer.
+  expectedDeliveryAt DateTime?
+  items         OrderItem[]
+  reviews       Review[]
+  tickets       Ticket[]
+  events        OrderTrackingEvent[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@unique([storeId, orderNumber])
+  @@index([storeId])
+}
+
+// One update in an order's delivery timeline, for example "Packed"
+// at a time and a place. The admin adds these; the customer reads them.
+model OrderTrackingEvent {
+  id       String      @id @default(cuid())
+  storeId  String
+  store    Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  orderId  String
+  order    Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  // The step this update belongs to. Same list as the order status.
+  status     OrderStatus
+  note       String?
+  // Optional packaging photo, stored as a public URL.
+  imageUrl   String?
+  happenedAt DateTime    @default(now())
+  createdAt  DateTime    @default(now())
+
+  @@index([storeId])
+  @@index([orderId])
+}
+
+// One change of a product's stock. Keeps a short history, newest first.
+// change is the difference (+5 or -2), stockAfter is the number left.
+model StockMove {
+  id         String         @id @default(cuid())
+  storeId    String
+  store      Store          @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  type       StockMoveType  @default(MANUAL)
+  change     Int
+  stockAfter Int
+  note       String?
+  createdAt  DateTime       @default(now())
+
+  @@index([storeId])
+  @@index([productId])
+}
+
+// A short feature of the store, shown under the hero.
+// Examples: "Free delivery", "Cash on delivery".
+model StoreFeature {
+  id       String @id @default(cuid())
+  storeId  String
+  store    Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  title    String
+  text     String?
+  position Int    @default(0)
+
+  @@index([storeId])
+}
+
+// A sale or discount card for the store home page.
+// isActive false hides it without deleting it.
+model Sale {
+  id          String   @id @default(cuid())
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  // Short tag, for example "Up to 40% off".
+  badge       String?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([storeId])
+}
+
+// A filter the admin defines, for example Size, Colour or Brand.
+// Nothing is fixed: the admin names it and adds its values.
+model Filter {
+  id        String   @id @default(cuid())
+  storeId   String
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name      String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  values FilterValue[]
+
+  // Same filter name twice in one store is not allowed.
+  @@unique([storeId, name])
+  @@index([storeId])
+}
+
+// One value of a filter, for example Size -> M, or Brand -> Nike.
+model FilterValue {
+  id       String @id @default(cuid())
+  filterId String
+  filter   Filter @relation(fields: [filterId], references: [id], onDelete: Cascade)
+  label    String
+  position Int    @default(0)
+
+  products ProductFilterValue[]
+
+  @@index([filterId])
+}
+
+// Links a product to one filter value. Many products, many values.
+model ProductFilterValue {
+  productId String
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  valueId   String
+  value     FilterValue @relation(fields: [valueId], references: [id], onDelete: Cascade)
+
+  @@id([productId, valueId])
+  @@index([valueId])
+}
+
+// An advertisement banner on the store home page.
+// linkUrl and linkLabel are optional: a banner can be just an image.
+model Advertisement {
+  id        String   @id @default(cuid())
+  storeId   String
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  title     String
+  text      String?
+  imageUrl  String?
+  linkUrl   String?
+  linkLabel String?
+  isActive  Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([storeId])
+}
+
+// One product review by one customer. Each product gets its own review.
+// Only a customer with a DELIVERED order of that product can write it.
+model Review {
+  id         String   @id @default(cuid())
+  storeId    String
+  store      Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  // 1 to 5 stars.
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  // One review per customer per product.
+  @@unique([customerId, productId])
+  @@index([storeId])
+  @@index([productId])
+}
+
+// A support ticket from one customer of one store.
+model Ticket {
+  id         String       @id @default(cuid())
+  storeId    String
+  store      Store        @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  // Optional: the ticket can be about one order.
+  orderId    String?
+  order      Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  subject    String
+  message    String
+  status     TicketStatus @default(OPEN)
+  adminReply String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@index([storeId])
+  @@index([customerId])
+}
+
+// One line of an order. Name, price and variant are a snapshot:
+// if the product changes later, the old order stays the same.
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name      String
+  price     Int
+  quantity  Int
+  // Example: "Size: M · Color: Red"
+  variant   String?
+
+  @@index([orderId])
+}

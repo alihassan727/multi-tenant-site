@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   ONE THEME FOR THE WHOLE SITE ("teal paper")
+   Deep teal + warm paper + white cards.
+   Change a value here and every page follows.
+   ========================================================= */
+:root {
+  /* Surfaces */
+  --bg: #f4f1e9;
+  --card: #ffffff;
+  --card-soft: #faf8f2;
+  --border: #e5dfd1;
+  --border-strong: #d4cbb8;
+
+  /* Text */
+  --text: #16241f;
+  --muted: #69746e;
+
+  /* Brand */
+  --primary: #0d4a43;
+  --primary-strong: #08352f;
+  --primary-soft: #e7efe9;
+  --cream: #f2e7c3;
+  --cream-text: #3b3418;
+  --brand-gradient: linear-gradient(135deg, #0f5a51 0%, #0a3d37 100%);
+
+  /* States */
+  --error: #b42318;
+  --error-soft: #fdf2f0;
+  --error-border: #f0cbc5;
+  --success: #0b6b4f;
+  --success-soft: #edf7f1;
+  --success-border: #bfe0d0;
+
+  /* Effects */
+  --ring: 0 0 0 3px rgba(13, 74, 67, 0.16);
+  --shadow-sm: 0 1px 2px rgba(22, 36, 31, 0.05);
+  --shadow-md: 0 10px 24px -18px rgba(22, 36, 31, 0.4);
+  --shadow-lg: 0 26px 60px -42px rgba(22, 36, 31, 0.5);
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    circle at 50% -10%,
+    #fbf3dd 0%,
+    rgba(251, 243, 221, 0) 55%
+  );
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-strong);
+}
+
+::selection {
+  background: #d8e7dc;
+  color: #0b2d27;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

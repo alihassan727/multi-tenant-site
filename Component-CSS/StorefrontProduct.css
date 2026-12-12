@@ -1,0 +1,366 @@
+/* Customer product page: gallery on the left, buy panel on the right,
+   description full width below. Flat dark, thin lines, no glass. */
+
+.sfp-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px 96px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.sfp-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0 24px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sfp-crumbs a {
+  color: var(--muted);
+}
+
+.sfp-crumbs a:hover {
+  color: var(--text);
+}
+
+.sfp-crumb-sep {
+  color: #3a3d39;
+}
+
+.sfp-crumb-now {
+  color: var(--text);
+}
+
+/* ---------- Main card ---------- */
+.sfp-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: start;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.sfp-info {
+  min-width: 0;
+  position: sticky;
+  top: 96px;
+}
+
+.sfp-eyebrow {
+  margin: 0 0 14px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sfp-name {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Stock ---------- */
+.sfp-stock {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 5px 10px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sfp-stock.is-in {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.sfp-stock.is-out {
+  border-color: var(--error-border);
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+/* ---------- Buy panel ---------- */
+.sfp-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.sfp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sfp-label {
+  display: block;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sfp-option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sfp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sfp-chip {
+  min-width: 46px;
+  padding: 9px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.sfp-chip:hover {
+  border-color: #5f6f64;
+}
+
+.sfp-chip.is-on {
+  border-color: #f4f4f2;
+  background: #f4f4f2;
+  color: #0b0c0b;
+}
+
+/* Quantity: minus, number, plus in one line. */
+.sfp-qty {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sfp-qty button {
+  width: 42px;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sfp-qty button:hover:not(:disabled) {
+  background: #1d1f1d;
+}
+
+.sfp-qty button:disabled {
+  color: #4b514c;
+  cursor: not-allowed;
+}
+
+/* Higher specificity than the shared ".storefront input" rule. */
+.sfp-card .sfp-qty input {
+  width: 54px;
+  padding: 11px 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sfp-card .sfp-qty input:focus {
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+/* Hide the small arrows of the number input. */
+.sfp-qty input::-webkit-outer-spin-button,
+.sfp-qty input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.sfp-qty input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.sfp-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.sfp-price {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sfp-add-button {
+  width: 100%;
+  padding: 15px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: #f4f4f2;
+  color: #0b0c0b;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sfp-add-button:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.sfp-add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sfp-message {
+  margin: 0;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sfp-message.is-error {
+  color: var(--error);
+}
+
+/* ---------- Description block ---------- */
+.sfp-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.sfp-details-main,
+.sfp-details-side {
+  min-width: 0;
+}
+
+.sfp-heading {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sfp-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.sfp-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sfp-tag {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.sfp-tag span {
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.sfp-tag strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  .sfp-card,
+  .sfp-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .sfp-info {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .sfp-wrap {
+    padding: 0 18px 72px;
+  }
+
+  .sfp-crumbs {
+    margin: 22px 0 18px;
+  }
+
+  .sfp-card {
+    padding: 16px;
+  }
+
+  .sfp-name {
+    font-size: 28px;
+  }
+}

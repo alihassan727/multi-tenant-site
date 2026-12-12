@@ -1,0 +1,143 @@
+/* Dark theme for the main site pages: home, login, signup.
+   Flat solid colors, no blur, no glass, no glow.
+   Everything sits under .dark-shell, so the storefront and the admin
+   panel keep their own light theme. */
+
+.dark-shell {
+  /* Local colors, so nothing leaks into other pages. */
+  --h-bg: #0a0f0d;
+  --h-card: #111a16;
+  --h-card-soft: #0b1310;
+  --h-line: #1f2b26;
+  --h-line-strong: #2b3a33;
+  --h-text: #f1f5f2;
+  --h-muted: #98a69f;
+  --h-mint: #7df0b4;
+  --h-ink: #0a0f0d;
+
+  min-height: 100vh;
+  background-color: var(--h-bg);
+  background-image: none;
+  color: var(--h-text);
+}
+
+/* The body is cream. Take it away on these pages so no light strip
+   shows above the top bar or past the end of the page. */
+body:has(.dark-shell) {
+  background-color: #0a0f0d;
+  background-image: none;
+}
+
+/* ---------- Top bar: flat solid strip ---------- */
+.dark-shell .site-nav {
+  border-bottom: 1px solid var(--h-line);
+  background: var(--h-bg);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.dark-shell .site-nav-link {
+  color: var(--h-muted);
+}
+
+.dark-shell .site-nav-link:hover {
+  color: var(--h-mint);
+}
+
+.dark-shell .site-nav-cta {
+  background: #fff;
+  color: var(--h-ink);
+}
+
+.dark-shell .site-nav-cta:hover {
+  background: var(--h-mint);
+  color: var(--h-ink);
+}
+
+/* ---------- Login and signup cards: plain solid box ---------- */
+.dark-shell .login-card,
+.dark-shell .signup-card {
+  border: 1px solid var(--h-line-strong);
+  border-radius: 14px;
+  background: var(--h-card);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.dark-shell .login-title,
+.dark-shell .signup-title {
+  color: var(--h-text);
+}
+
+.dark-shell .login-subtitle,
+.dark-shell .signup-subtitle {
+  color: var(--h-muted);
+}
+
+.dark-shell .login-label,
+.dark-shell .signup-label {
+  color: var(--h-text);
+}
+
+.dark-shell .login-input,
+.dark-shell .signup-input {
+  border: 1px solid var(--h-line-strong);
+  background: var(--h-card-soft);
+  color: var(--h-text);
+}
+
+.dark-shell .login-input::placeholder,
+.dark-shell .signup-input::placeholder {
+  color: #5f6f68;
+}
+
+/* Keep the text readable when the browser fills the field for you. */
+.dark-shell .login-input:-webkit-autofill,
+.dark-shell .signup-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--h-text);
+  box-shadow: 0 0 0 40px #0b1310 inset;
+}
+
+.dark-shell .login-input:focus,
+.dark-shell .signup-input:focus {
+  border-color: var(--h-mint);
+  box-shadow: 0 0 0 2px rgba(125, 240, 180, 0.18);
+}
+
+.dark-shell .login-button,
+.dark-shell .signup-button {
+  background: #fff;
+  color: var(--h-ink);
+}
+
+.dark-shell .login-button:hover:not(:disabled),
+.dark-shell .signup-button:hover:not(:disabled) {
+  background: var(--h-mint);
+}
+
+.dark-shell .login-error,
+.dark-shell .signup-error {
+  border-color: #5a2a24;
+  background: #2a1411;
+  color: #ffb4a8;
+}
+
+.dark-shell .login-footer,
+.dark-shell .signup-footer {
+  color: var(--h-muted);
+}
+
+.dark-shell .login-footer a,
+.dark-shell .signup-footer a {
+  color: var(--h-mint);
+}
+
+.dark-shell .password-toggle {
+  border: 1px solid var(--h-line-strong);
+  background: var(--h-bg);
+  color: var(--h-mint);
+}
+
+.dark-shell .password-toggle:hover {
+  border-color: var(--h-mint);
+}

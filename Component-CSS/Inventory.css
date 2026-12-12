@@ -1,0 +1,272 @@
+/* Inventory: low stock alert card and the stock table. */
+.inv-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.inv-alert-card {
+  margin-bottom: 16px;
+}
+
+.inv-alert-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.inv-alert-count {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.inv-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inv-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+}
+
+.inv-alert-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.inv-alert-name:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.inv-alert-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.inv-quiet {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Small colour label: Out, Low, OK. */
+.inv-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inv-badge.is-out {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.inv-badge.is-low {
+  background: var(--cream);
+  color: var(--cream-text);
+}
+
+.inv-badge.is-ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.inv-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.inv-table-wrap {
+  overflow-x: auto;
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.inv-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.inv-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.inv-table tr:last-child td {
+  border-bottom: none;
+}
+
+.inv-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.inv-count {
+  font-weight: 700;
+}
+
+/* Inline stock form: number box plus Save. */
+.stock-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-input {
+  width: 88px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.stock-save {
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stock-save:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.stock-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.stock-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--error);
+  font-size: 12.5px;
+}
+
+/* ---------- Stock history ---------- */
+.inv-history-card {
+  margin-top: 16px;
+}
+
+.inv-history-sub {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.inv-history {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inv-move {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.inv-move:last-child {
+  border-bottom: none;
+}
+
+/* +5 in green, -2 in red. */
+.inv-change {
+  min-width: 46px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inv-change.is-up {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.inv-change.is-down {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.inv-move-body {
+  min-width: 0;
+}
+
+.inv-move-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inv-move-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.inv-move-note {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+@media (max-width: 560px) {
+  .inv-table th:nth-child(2),
+  .inv-table td:nth-child(2) {
+    display: none;
+  }
+}
