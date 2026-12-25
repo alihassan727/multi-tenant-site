@@ -1,5 +1,7 @@
 // Checks and cleans the category form input.
 // Returns { error } or { data }.
+import { isOwnBucketImage } from '../storage/image-url'
+
 function isHttpUrl(value) {
   return /^https?:\/\/.+/i.test(value)
 }
@@ -13,7 +15,7 @@ export function readCategoryInput(input) {
   if (name.length > 40) {
     return { error: 'Category name must be 40 characters or fewer.' }
   }
-  if (featuredImageUrl && !isHttpUrl(featuredImageUrl)) {
+  if (featuredImageUrl && !isOwnBucketImage(featuredImageUrl)) {
     return { error: 'Upload a category image first.' }
   }
 

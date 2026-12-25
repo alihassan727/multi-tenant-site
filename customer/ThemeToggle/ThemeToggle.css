@@ -1,0 +1,55 @@
+/* Day/night button in the storefront top bar. */
+.sf-theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, transform 0.15s ease;
+}
+
+.sf-theme-toggle:hover {
+  border-color: var(--hover-accent);
+  background: var(--primary-soft);
+  color: var(--hover-accent);
+}
+
+.sf-theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.sf-theme-toggle:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+}
+
+/* Ink-spread switch: the new page grows as a circle from the button.
+   The browser's default cross-fade is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .sf-theme-toggle {
+    width: 30px;
+    height: 30px;
+  }
+}

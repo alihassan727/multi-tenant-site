@@ -11,7 +11,7 @@ export async function createSale(input) {
   const user = await getCurrentUser()
   if (!user) return { ok: false, error: 'Please login first.' }
 
-  const { error, data } = readSaleInput(input)
+  const { error, data, productIds } = readSaleInput(input)
   if (error) return { ok: false, error }
 
   // Store comes from the owner, never from the form.
@@ -20,9 +20,21 @@ export async function createSale(input) {
   })
   if (!store) return { ok: false, error: 'Store not found.' }
 
+  // Only this store's products can join this store's sale.
+  const owned = productIds.length
+    ? await prisma.product.findMany({
+        where: { id: { in: productIds }, storeId: store.id },
+        select: { id: true },
+      })
+    : []
+
   try {
     const sale = await prisma.sale.create({
-      data: { ...data, storeId: store.id },
+      data: {
+        ...data,
+        storeId: store.id,
+        products: { connect: owned.map((product) => ({ id: product.id })) },
+      },
     })
 
     revalidatePath('/dashboard/sales')

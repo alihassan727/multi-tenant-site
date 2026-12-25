@@ -87,6 +87,9 @@ model Store {
   logoBackground String?
   logoShape      String?
   logoImageUrl   String?
+  // Storefront button colors chosen in settings. Null = theme default.
+  buttonColor      String?
+  buttonHoverColor String?
   // Home page hero. Empty fields show a plain store header instead.
   heroTitle       String?
   heroSubtitle    String?
@@ -136,6 +139,8 @@ model Product {
   stockMoves   StockMove[]
   filterValues ProductFilterValue[]
   reviews      Review[]
+  // Sales that put this product in an offer.
+  sales        Sale[]
 
   // Every product list filters by storeId, so index it.
   @@index([storeId])
@@ -205,6 +210,9 @@ model Order {
   store         Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
   customerId    String?
   customer      Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  // Random secret for guest (no-account) orders. Only someone with this
+  // token can open the order tracking page.
+  trackingToken String?   @unique
   orderNumber   Int
   customerName  String
   customerPhone String
@@ -291,6 +299,13 @@ model Sale {
   imageUrl    String?
   isActive    Boolean  @default(true)
   position    Int      @default(0)
+  // The % taken off every product of this sale. 0 = no cut.
+  discountPercent Int  @default(0)
+  // The sale is live from startsAt until endsAt. Null = no bound.
+  startsAt    DateTime?
+  endsAt      DateTime?
+  // The products that this sale offers.
+  products    Product[]
   createdAt   DateTime @default(now())
 
   @@index([storeId])

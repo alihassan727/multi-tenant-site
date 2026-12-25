@@ -1,0 +1,369 @@
+/* Customer loading skeletons.
+   Uses the storefront tokens, so light and dark themes both match.
+   Each block copies the box size of the real card, so the page does not
+   jump when data arrives. The skeleton fades in and the bars shine. */
+
+.sf-skel {
+  animation: sf-skel-fade 0.28s ease both;
+}
+
+@keyframes sf-skel-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sf-skel-bar,
+.sf-skel-block {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--card-soft) 25%,
+    var(--border) 37%,
+    var(--card-soft) 63%
+  );
+  background-size: 400% 100%;
+  animation: sf-skel-shine 1.4s ease infinite;
+}
+
+@keyframes sf-skel-shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-skel,
+  .sf-skel-bar,
+  .sf-skel-block {
+    animation: none;
+  }
+}
+
+/* ---------- Top bar (same box as StorefrontNav) ---------- */
+.sf-skel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sf-skel-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- Home (same box as .sf-hero and .sf-section) ---------- */
+.sf-skel-hero {
+  display: flex;
+  min-height: 620px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card-soft);
+}
+
+.sf-skel-hero-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1160px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  margin: auto;
+  padding: 90px 32px 56px;
+}
+
+.sf-skel-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px 88px;
+}
+
+/* Products list: .sf-section.sf-list-head has 44px top padding. */
+.sf-skel-section.is-top {
+  padding-top: 44px;
+}
+
+.sf-skel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sf-skel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+/* ---------- Product grid (same box as .sf-grid and .sf-card) ---------- */
+.sf-skel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.sf-skel-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sf-line, var(--border));
+  border-radius: var(--radius);
+  background: var(--sf-card, var(--card));
+}
+
+.sf-skel-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.sf-skel-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 18px;
+}
+
+/* ---------- Sale offer (same box as .sf-offer) ---------- */
+.sf-skel-offer {
+  border-bottom: 1px solid var(--border);
+  background: var(--card-soft);
+}
+
+.sf-skel-offer-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1160px;
+  min-height: 320px;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  margin: 0 auto;
+  padding: 96px 32px 56px;
+}
+
+/* ---------- Product (same box as .sfp-wrap and .sfp-card) ---------- */
+.sf-skel-product {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 28px 96px;
+}
+
+.sf-skel-product-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.sf-skel-gallery {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sf-skel-stage {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 620px;
+  border-radius: var(--radius-lg);
+}
+
+/* Thumb row under the main photo, like .pg-thumbs. */
+.sf-skel-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sf-skel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Cards, cart, forms, order ---------- */
+/* Base matches .cart-card and .sfo-card: 760 wide, 24 padding. */
+.sf-skel-card-pad {
+  display: flex;
+  width: calc(100% - 40px);
+  max-width: 760px;
+  flex-direction: column;
+  gap: 12px;
+  margin: 32px auto 96px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Auth cards: 420 wide, 32 padding, margin 64 / 96. */
+.sf-skel .clogin-card.sf-skel-card-pad,
+.sf-skel .csignup-card.sf-skel-card-pad,
+.sf-skel .cverify-card.sf-skel-card-pad {
+  max-width: 420px;
+  margin: 64px auto 96px;
+  padding: 32px;
+}
+
+/* Checkout card: 520 wide, same 24 padding and margins. */
+.sf-skel .checkout-card.sf-skel-card-pad {
+  max-width: 520px;
+}
+
+.sf-skel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.sf-skel-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.sf-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sf-skel-row:last-child {
+  border-bottom: none;
+}
+
+.sf-skel-row-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf-skel-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+
+.sf-skel-table-row {
+  display: grid;
+  grid-template-columns: 42% 12% 20%;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Account (inside the account layout) ---------- */
+.sf-skel-account {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Narrow screens (same breakpoints as the real pages) ---------- */
+@media (max-width: 900px) {
+  .sf-skel-hero {
+    min-height: 520px;
+  }
+
+  .sf-skel-hero-inner {
+    padding: 64px 20px 40px;
+  }
+
+  .sf-skel-offer-inner {
+    min-height: 280px;
+    padding: 64px 20px 40px;
+  }
+
+  .sf-skel-section {
+    padding: 0 20px 64px;
+  }
+
+  .sf-skel-section.is-top {
+    padding-top: 0;
+  }
+
+  .sf-skel-product-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .sf-skel-stage {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sf-skel-product {
+    padding: 22px 18px 72px;
+  }
+
+  .sf-skel-product-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sf-skel-nav {
+    padding: 11px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sf-skel-hero-inner {
+    padding: 48px 18px 36px;
+  }
+
+  .sf-skel .sfo-card.sf-skel-card-pad {
+    margin: 24px auto 56px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sf-skel .clogin-card.sf-skel-card-pad,
+  .sf-skel .csignup-card.sf-skel-card-pad,
+  .sf-skel .cverify-card.sf-skel-card-pad {
+    margin: 32px auto 56px;
+    padding: 24px 20px;
+  }
+
+  .sf-skel .checkout-card.sf-skel-card-pad {
+    margin: 24px auto 56px;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,282 @@
+/* Light theme for the customer pages: products list, product, cart,
+   checkout, account, order, login, signup and verify.
+   They read shared tokens, so one block of values keeps them consistent.
+   Clean off-white surfaces make product photos look sharp. */
+
+.storefront {
+  --bg: #f6f4ee;
+  --card: #ffffff;
+  --card-soft: #f0ede5;
+  --border: #e2dbcf;
+  --border-strong: #cfc7b8;
+  --text: #18211d;
+  --muted: #66726c;
+  --placeholder: #7b8a83;
+  --primary: #111111;
+  --primary-hover: #2e2e2e;
+  --primary-strong: #111111;
+  --primary-soft: #ecebe6;
+  /* Filled buttons and tags: black on the light theme. */
+  --btn-bg: var(--primary);
+  --btn-bg-hover: var(--primary-hover);
+  --btn-text: #ffffff;
+  --btn-text-hover: #ffffff;
+  /* Hover highlight for cards, chips and outline buttons. */
+  --hover-accent: var(--primary-hover);
+  --cream: #f2e7c3;
+  --cream-text: #3b3418;
+  --error: #b42318;
+  --error-soft: #fdf2f0;
+  --error-border: #f0cbc5;
+  --success: #0b6b4f;
+  --success-soft: #edf7f1;
+  --success-border: #bfe0d0;
+  --ring: 0 0 0 3px rgba(17, 17, 17, 0.16);
+  --shadow-sm: 0 1px 2px rgba(24, 33, 29, 0.06);
+  --shadow-md: 0 14px 30px -22px rgba(24, 33, 29, 0.35);
+  --shadow-lg: 0 26px 60px -42px rgba(24, 33, 29, 0.45);
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Top bar glass strip */
+  --sf-nav-bg: rgba(246, 244, 238, 0.85);
+  --sf-nav-shadow: 0 1px 2px rgba(24, 33, 29, 0.04);
+}
+
+/* ---------- Dark theme (customer site only) ----------
+   The admin panel stays on its own dark theme. This block turns the
+   storefront dark only when the theme button sets the html attribute. */
+html[data-storefront-theme='dark'] .storefront {
+  /* Neutral dark surfaces: no green cast in the backgrounds. */
+  --bg: #101111;
+  --card: #191b1b;
+  --card-soft: #131515;
+  --border: #2b2e2e;
+  --border-strong: #3f4343;
+  --text: #f2f4f3;
+  --muted: #a3a9a7;
+  --placeholder: #858b89;
+  --primary: #f2f4f3;
+  --primary-hover: #d2d6d4;
+  --primary-strong: #f2f4f3;
+  --primary-soft: #242626;
+  /* Filled buttons and tags: white on the dark theme. */
+  --btn-bg: var(--primary);
+  --btn-bg-hover: var(--primary-hover);
+  --btn-text: #101111;
+  --btn-text-hover: #101111;
+  --hover-accent: var(--primary-hover);
+  --cream: #2a2410;
+  --cream-text: #ffd166;
+  --error: #ff8a76;
+  --error-soft: #2a1411;
+  --error-border: #5a2a24;
+  --success: #6fe0a4;
+  --success-soft: #12251d;
+  --success-border: #214438;
+  --ring: 0 0 0 3px rgba(242, 244, 243, 0.2);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px -22px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 30px 70px -44px rgba(0, 0, 0, 0.95);
+
+  --sf-bg: #101111;
+  --sf-card: #191b1b;
+  --sf-card-soft: #131515;
+  --sf-line: #2b2e2e;
+  --sf-line-soft: #202323;
+  --sf-text: #f2f4f3;
+  --sf-muted: #a3a9a7;
+
+  --sf-nav-bg: rgba(16, 17, 17, 0.82);
+  --sf-nav-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+html[data-storefront-theme='dark'] body:has(.storefront) {
+  background-color: #101111;
+}
+
+/* A text logo without a background follows the dark text color. */
+html[data-storefront-theme='dark'] .storefront .store-logo-text.is-plain {
+  color: var(--sf-text);
+}
+
+/* Containers that used a page width on a light page: full width now,
+   the cards below center themselves. */
+.storefront .storefront-shell,
+.storefront .caccount-shell {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Cards ---------- */
+.storefront .checkout-card,
+.storefront .cart-card,
+.storefront .cart-empty,
+.storefront .cdash-card,
+.storefront .caccount-card,
+.storefront .sfo-card,
+.storefront .sfp-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.storefront .cart-card,
+.storefront .cart-empty,
+.storefront .checkout-card {
+  margin: 34px auto 90px;
+}
+
+/* ---------- Fields ---------- */
+.storefront input,
+.storefront textarea,
+.storefront select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.storefront input::placeholder,
+.storefront textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.storefront input:focus,
+.storefront textarea:focus,
+.storefront select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+}
+
+/* Solid buttons: black on light theme, white on dark theme. */
+.storefront .cart-button,
+.storefront .checkout-button,
+.storefront .cdash-button,
+.storefront .caccount-logout,
+.storefront .clogin-button,
+.storefront .csignup-button,
+.storefront .cverify-button,
+.storefront .sfp-add-button {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.storefront .cart-button:hover,
+.storefront .checkout-button:hover,
+.storefront .cdash-button:hover,
+.storefront .caccount-logout:hover,
+.storefront .clogin-button:hover:not(:disabled),
+.storefront .csignup-button:hover:not(:disabled),
+.storefront .cverify-button:hover:not(:disabled),
+.storefront .sfp-add-button:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  color: var(--btn-text-hover);
+}
+
+.storefront .cart-button:active,
+.storefront .checkout-button:active,
+.storefront .cdash-button:active,
+.storefront .clogin-button:active:not(:disabled),
+.storefront .csignup-button:active:not(:disabled),
+.storefront .cverify-button:active:not(:disabled),
+.storefront .sfp-add-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.storefront .cdash-link,
+.storefront .caccount-link,
+.storefront .sfo-back:hover {
+  color: var(--primary);
+}
+
+/* ---------- Cart ---------- */
+.storefront .cart-title,
+.storefront .checkout-title,
+.storefront .caccount-title {
+  color: var(--text);
+}
+
+.storefront .cart-item-photo,
+.storefront .cart-item-media img {
+  border: 1px solid var(--border);
+}
+
+/* ---------- Account ---------- */
+.storefront .cdash {
+  max-width: 1080px;
+  margin: 28px auto 90px;
+  padding: 0 28px;
+}
+
+.storefront .cdash-nav {
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.storefront .cdash-nav-link.is-active {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.storefront .cdash-stat {
+  background: var(--card-soft);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.storefront .cdash-stat:hover {
+  border-color: var(--hover-accent);
+  transform: translateY(-2px);
+}
+
+.storefront .cdash-thumb.is-empty {
+  border: 1px solid var(--border);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.storefront .caccount-shell > .cdash-card {
+  width: calc(100% - 48px);
+  max-width: 640px;
+  margin: 60px auto 90px;
+}
+
+/* ---------- Order ---------- */
+.storefront .sfo-card {
+  width: calc(100% - 48px);
+  max-width: 860px;
+  margin: 34px auto 90px;
+}
+
+.storefront .sfo-table th,
+.storefront .sfo-table td {
+  border-color: var(--border);
+}
+
+/* ---------- Product ---------- */
+/* The page CSS (StorefrontProduct.css) owns the layout and spacing.
+   Only the values shared with the other pages are set here. */
+.storefront .sfp-price {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .storefront .cdash {
+    padding: 0 18px;
+  }
+}

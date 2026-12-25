@@ -1,4 +1,13 @@
 import './globals.css'
+import { Toaster } from 'sonner'
+import { Plus_Jakarta_Sans } from 'next/font/google'
+
+// One modern font for the whole site. Next.js serves it from our own domain.
+const font = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+})
 
 export const metadata = {
   title: {
@@ -10,8 +19,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={font.variable} suppressHydrationWarning>
+      <body>
+        {children}
+        <Toaster position="top-right" richColors closeButton />
+      </body>
     </html>
   )
 }

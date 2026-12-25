@@ -5,7 +5,8 @@ import { getCurrentUser } from '../auth/get-current-user'
 
 // Make sure the logged-in auth user has a Customer row for this store.
 // Creates it on first use (signup or first login). Returns the Customer.
-export async function ensureCustomer(storeId, fullName, email) {
+// The email always comes from the verified Supabase user, never from the client.
+export async function ensureCustomer(storeId, fullName) {
   const user = await getCurrentUser()
   if (!user) return null
 
@@ -14,7 +15,7 @@ export async function ensureCustomer(storeId, fullName, email) {
     (user.user_metadata && user.user_metadata.full_name) ||
     user.email.split('@')[0]
 
-  const mail = String(email || user.email || '').trim()
+  const mail = String(user.email || '').trim()
 
   try {
     return await prisma.customer.upsert({

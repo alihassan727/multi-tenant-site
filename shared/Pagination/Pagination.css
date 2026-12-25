@@ -1,0 +1,67 @@
+/* Page links: shared by the admin lists and the customer lists. */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.pager-info {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pager-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pager-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pager-link.is-current {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--btn-text, #fff);
+}
+
+.pager-link.is-current:hover {
+  color: var(--btn-text, #fff);
+}
+
+.pager-link.is-off {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .pager {
+    justify-content: center;
+    text-align: center;
+  }
+}

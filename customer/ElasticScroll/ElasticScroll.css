@@ -1,0 +1,9 @@
+/* Wrapper that moves with the elastic overscroll on the storefront. */
+.sf-elastic {
+  min-height: 100vh;
+}
+
+/* The script does the bounce, so turn off the browser's own edge glow. */
+html:has(.sf-elastic) {
+  overscroll-behavior-y: none;
+}

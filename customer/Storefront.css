@@ -1,0 +1,868 @@
+/* Customer store home page.
+   Clean light layout: big hero photo, statement band, category cards,
+   one banner, product grid, footer. Images come from the admin panel. */
+
+.storefront {
+  --sf-bg: #f6f4ee;
+  --sf-card: #ffffff;
+  --sf-card-soft: #f0ede5;
+  --sf-line: #e2dbcf;
+  --sf-line-soft: #eee9df;
+  --sf-text: #18211d;
+  --sf-muted: #66726c;
+
+  min-height: 100vh;
+  background: var(--sf-bg);
+  color: var(--sf-text);
+}
+
+body:has(.storefront) {
+  background-color: #f6f4ee;
+  background-image: none;
+}
+
+/* Low weight, so each link can still set its own color. */
+:where(.storefront) a {
+  color: inherit;
+}
+
+:where(.storefront) a:hover {
+  color: var(--hover-accent);
+}
+
+.sf-kicker {
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+.sf-hero {
+  position: relative;
+  display: flex;
+  min-height: 620px;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sf-line);
+  background: #141514;
+  color: #f4f4f2;
+}
+
+.sf-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark shade keeps the text readable over any photo. */
+.sf-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      180deg,
+      rgba(6, 7, 6, 0.62) 0%,
+      rgba(6, 7, 6, 0.18) 34%,
+      rgba(6, 7, 6, 0.82) 100%
+    ),
+    linear-gradient(90deg, rgba(6, 7, 6, 0.72) 0%, rgba(6, 7, 6, 0) 62%);
+}
+
+.sf-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  max-width: 1160px;
+  margin: auto;
+  padding: 90px 32px 56px;
+}
+
+.sf-hero-inner .sf-kicker {
+  color: rgba(244, 244, 242, 0.75);
+}
+
+.sf-title {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(44px, 7vw, 92px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.sf-sub {
+  max-width: 34ch;
+  margin: 0;
+  color: rgba(244, 244, 242, 0.82);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.sf-btn:hover {
+  background: var(--btn-bg-hover);
+  color: var(--btn-text-hover);
+}
+
+.sf-btn:active {
+  transform: translateY(1px);
+}
+
+.sf-btn.is-dark {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.sf-btn.is-dark:hover {
+  border-color: var(--hover-accent);
+  background: transparent;
+  color: var(--hover-accent);
+}
+
+/* Store header when no hero is set. */
+.sf-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 96px 24px 72px;
+  text-align: center;
+}
+
+.sf-head-name {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Feature strip ---------- */
+/* The text lines up with the sections below, not with the page edge. */
+.sf-strip {
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.sf-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Even space above and below the text, so the strip sits straight. */
+.sf-strip-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-height: 88px;
+  padding: 18px 40px 18px 0;
+  margin-right: 40px;
+  border-right: 1px solid var(--sf-line);
+}
+
+.sf-strip-item:last-child {
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+/* The block under the strip needs its own top space, otherwise its
+   heading sticks to the strip divider. */
+.sf-strip + .sf-section {
+  padding-top: 56px;
+}
+
+.sf-strip-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-strip-text {
+  color: var(--sf-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Statement band ---------- */
+.sf-statement {
+  padding: 96px 24px;
+}
+
+.sf-statement-text {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: clamp(24px, 3.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Section frame ---------- */
+.sf-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px 88px;
+  scroll-margin-top: 16px;
+}
+
+.sf-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.sf-clear {
+  color: var(--sf-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sf-clear:hover {
+  color: var(--sf-text);
+}
+
+/* Products page: first block sits right under the bar. */
+.sf-list-head {
+  padding-top: 44px;
+}
+
+.sf-count {
+  color: var(--sf-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-cat-chips {
+  margin-bottom: 26px;
+}
+
+/* ---------- Featured categories ---------- */
+/* auto-fill keeps the card size fixed. One category stays a normal card
+   and does not stretch across the page. */
+.sf-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 290px));
+  gap: 16px;
+}
+
+.sf-cat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius);
+  background: var(--sf-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sf-cat:hover {
+  border-color: var(--hover-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+/* Portrait frame: tall clothing photos fill it without hard cropping. */
+.sf-cat-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: var(--sf-card-soft);
+  transition: transform 0.35s ease;
+}
+
+.sf-cat:hover .sf-cat-photo {
+  transform: scale(1.03);
+}
+
+.sf-cat-photo.is-empty {
+  background: var(--sf-card-soft);
+}
+
+.sf-cat-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.sf-cat-name {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.sf-cat-arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius-pill);
+  color: var(--sf-muted);
+  font-size: 13px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.sf-cat:hover .sf-cat-arrow {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+}
+
+/* ---------- Banner (admin picks the image) ---------- */
+.sf-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius-lg);
+  background: var(--sf-card);
+}
+
+.sf-banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 48px;
+}
+
+.sf-banner-title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.sf-banner-text {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.sf-banner-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  background: var(--sf-card-soft);
+}
+
+/* ---------- Filters ---------- */
+.sf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  margin-bottom: 24px;
+}
+
+.sf-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf-filter-name {
+  color: var(--sf-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sf-filter-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sf-chip {
+  padding: 7px 13px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius-pill);
+  background: var(--sf-card);
+  color: var(--sf-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.sf-chip:hover {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+}
+
+.sf-chip.is-on {
+  border-color: var(--primary);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.sf-chip.is-on:hover {
+  color: var(--btn-text);
+}
+
+/* ---------- Product grid ---------- */
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.sf-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius);
+  background: var(--sf-card);
+  color: var(--sf-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sf-card:hover {
+  border-color: var(--hover-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  color: var(--sf-text);
+}
+
+.sf-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--sf-card-soft);
+}
+
+/* Small percent flag on a product that sits in a sale. */
+.sf-card-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sf-card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sf-card:hover .sf-card-photo {
+  transform: scale(1.03);
+}
+
+.sf-card-photo.is-empty {
+  background: var(--sf-card-soft);
+}
+
+.sf-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 18px;
+}
+
+.sf-card-name {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.sf-card-price {
+  color: var(--sf-muted);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sale price: the cut price first, the old price struck behind it. */
+.sf-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-price-now {
+  color: var(--sf-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sf-price-was {
+  color: var(--sf-muted);
+  font-size: 12.5px;
+  text-decoration: line-through;
+}
+
+.sf-card-stock {
+  color: var(--error);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sf-empty {
+  padding: 64px 24px;
+  border: 1px dashed var(--sf-line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.sf-empty-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.sf-empty-text {
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 13.5px;
+}
+
+/* ---------- Offers ---------- */
+.sf-sales {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.sf-sale {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius);
+  background: var(--sf-card);
+  color: var(--sf-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sf-sale:hover {
+  border-color: var(--hover-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  color: var(--sf-text);
+}
+
+.sf-sale:hover .sf-sale-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Bottom line of a sale card: the percent and the dates. */
+.sf-sale-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sf-line-soft);
+}
+
+.sf-sale-tag {
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sf-sale-date {
+  color: var(--sf-muted);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- One sale page ---------- */
+.sf-offer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sf-line);
+  background: #141514;
+  color: #f4f4f2;
+}
+
+.sf-offer-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sf-offer-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      180deg,
+      rgba(6, 7, 6, 0.55) 0%,
+      rgba(6, 7, 6, 0.75) 100%
+    ),
+    linear-gradient(90deg, rgba(6, 7, 6, 0.8) 0%, rgba(6, 7, 6, 0.1) 70%);
+}
+
+.sf-offer-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 96px 32px 56px;
+}
+
+.sf-offer-inner .sf-kicker {
+  color: rgba(244, 244, 242, 0.75);
+}
+
+.sf-offer-title {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(36px, 5.4vw, 68px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.sf-offer-text {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(244, 244, 242, 0.82);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.sf-offer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sf-offer-tag {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-offer-date {
+  padding: 6px 12px;
+  border: 1px solid rgba(244, 244, 242, 0.3);
+  border-radius: 3px;
+  color: rgba(244, 244, 242, 0.85);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sf-sale-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sf-sale:hover .sf-sale-photo {
+  transform: scale(1.03);
+}
+
+.sf-sale-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+}
+
+.sf-sale-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.sf-sale-text {
+  margin: 0;
+  color: var(--sf-muted);
+  font-size: 13.5px;
+}
+
+/* ---------- Footer ---------- */
+.sf-footer {
+  border-top: 1px solid var(--sf-line);
+  padding: 48px 32px;
+}
+
+.sf-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.sf-footer-name {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.sf-footer-address {
+  margin: 6px 0 0;
+  color: var(--sf-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+
+.sf-footer-link {
+  color: var(--sf-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-footer-link:hover {
+  color: var(--sf-text);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  .sf-hero {
+    min-height: 520px;
+  }
+
+  .sf-strip-inner {
+    padding: 0 20px;
+  }
+
+  .sf-hero-inner {
+    padding: 64px 20px 40px;
+  }
+
+  .sf-statement {
+    padding: 64px 20px;
+  }
+
+  .sf-section {
+    padding: 0 20px 64px;
+  }
+
+  .sf-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-banner-copy {
+    padding: 32px 24px;
+  }
+
+  .sf-banner-photo {
+    min-height: 260px;
+  }
+
+  .sf-offer-inner {
+    padding: 64px 20px 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sf-cats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-cat-photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  .sf-title {
+    font-size: clamp(36px, 12vw, 52px);
+  }
+
+  .sf-hero-inner {
+    padding: 48px 18px 36px;
+  }
+
+  .sf-footer {
+    padding: 36px 20px;
+  }
+}

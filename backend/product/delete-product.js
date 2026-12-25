@@ -27,9 +27,10 @@ export async function deleteProduct(id) {
     // Images, options and values are removed by the database cascade.
     await prisma.product.delete({ where: { id: product.id } })
 
-    for (const image of product.images) {
-      await deleteImageFile(image.url)
-    }
+    // Delete all files together instead of one waiting for the next.
+    await Promise.all(
+      product.images.map((image) => deleteImageFile(image.url, store.id))
+    )
 
     revalidatePath('/dashboard/products')
     return { ok: true }

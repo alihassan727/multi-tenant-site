@@ -1,0 +1,35 @@
+/* Dark page base for the main site: home, login, signup.
+   It only maps the old --h-* variables to the shared tokens in globals.css.
+   There is one dark palette now, so no page has its own copy. */
+
+.dark-shell {
+  --h-bg: var(--bg);
+  --h-card: var(--card);
+  --h-card-soft: var(--card-soft);
+  --h-line: var(--border);
+  --h-line-strong: var(--border-strong);
+  --h-text: var(--text);
+  --h-muted: var(--muted);
+  --h-mint: var(--primary-strong);
+  --h-ink: #08120e;
+
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: none;
+  color: var(--text);
+}
+
+body:has(.dark-shell) {
+  background-color: var(--bg);
+  background-image: none;
+}
+
+.dark-shell .site-nav-cta {
+  background: var(--primary-strong);
+  color: #08120e;
+}
+
+.dark-shell .site-nav-cta:hover {
+  background: #c6e7d7;
+  color: #08120e;
+}

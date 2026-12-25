@@ -10,8 +10,17 @@ export async function getStoreHome(slug) {
     include: {
       features: { orderBy: [{ position: 'asc' }, { id: 'asc' }] },
       sales: {
-        where: { isActive: true },
+        // Only a live sale shows: switched on AND today inside its dates.
+        where: {
+          isActive: true,
+          AND: [
+            { OR: [{ startsAt: null }, { startsAt: { lte: new Date() } }] },
+            { OR: [{ endsAt: null }, { endsAt: { gte: new Date() } }] },
+          ],
+        },
         orderBy: [{ position: 'asc' }, { createdAt: 'desc' }],
+        // Product ids let the storefront show sale prices on normal cards.
+        include: { products: { select: { id: true } } },
       },
       categories: {
         where: { featured: true },

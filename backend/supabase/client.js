@@ -1,6 +1,7 @@
 'use client'
 
 import { createBrowserClient } from '@supabase/ssr'
+import { cookieDomain } from './cookie-domain'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -17,7 +18,15 @@ export function createClient() {
   }
 
   if (!browserClient) {
-    browserClient = createBrowserClient(supabaseUrl, supabaseAnonKey)
+    // Share the login cookie between the main site and store subdomains
+    // in production. In development the domain stays empty (host-only).
+    const domain = cookieDomain()
+
+    browserClient = createBrowserClient(
+      supabaseUrl,
+      supabaseAnonKey,
+      domain ? { cookieOptions: { domain } } : undefined
+    )
   }
 
   return browserClient

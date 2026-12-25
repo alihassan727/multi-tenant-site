@@ -3,14 +3,21 @@
 import { revalidatePath } from 'next/cache'
 import { prisma } from '../prisma'
 import { getCurrentUser } from '../auth/get-current-user'
+import { isOwnBucketImage } from '../storage/image-url'
 
 function isHttpUrl(value) {
-  return /^https?:\/\/.+/i.test(value)
+  return /^https?:\/\/[^\s]+$/i.test(value)
 }
 
 // A button link can be a full URL or a path inside the site.
+// "//host" and "/\\host" are blocked: the browser treats them as another site.
 function isSafeHref(value) {
-  return value.startsWith('/') || isHttpUrl(value)
+  if (isHttpUrl(value)) return true
+  return (
+    value.startsWith('/') &&
+    !value.startsWith('//') &&
+    !value.startsWith('/\\')
+  )
 }
 
 // Saves the home page hero of the logged-in owner's store.
@@ -32,7 +39,7 @@ export async function updateHero(input) {
   if (subtitle.length > 160) {
     return { ok: false, error: 'The subtitle must be 160 characters or fewer.' }
   }
-  if (imageUrl && !isHttpUrl(imageUrl)) {
+  if (imageUrl && !isOwnBucketImage(imageUrl)) {
     return { ok: false, error: 'Upload a hero image first.' }
   }
   if (buttonLabel.length > 40) {

@@ -3,10 +3,8 @@
 import { revalidatePath } from 'next/cache'
 import { prisma } from '../prisma'
 import { getCurrentUser } from '../auth/get-current-user'
-
-function isHttpUrl(value) {
-  return /^https?:\/\/.+/i.test(value)
-}
+import { isOwnBucketImage } from '../storage/image-url'
+import { LOGO_FONTS } from './store-input'
 
 // Saves the store details from the settings page.
 // Returns { ok: true } or { ok: false, error }.
@@ -27,7 +25,7 @@ export async function updateStore(input) {
   if (description.length > 300) {
     return { ok: false, error: 'Description must be 300 characters or fewer.' }
   }
-  if (logoType === 'IMAGE' && !isHttpUrl(logoImageUrl)) {
+  if (logoType === 'IMAGE' && !isOwnBucketImage(logoImageUrl)) {
     return { ok: false, error: 'Please enter a valid image URL (it starts with http).' }
   }
 
@@ -49,7 +47,7 @@ export async function updateStore(input) {
         description: description || null,
         logoType,
         logoText: logoType === 'TEXT' ? logoText : null,
-        logoFont: input.logoFont || 'system',
+        logoFont: LOGO_FONTS.includes(input.logoFont) ? input.logoFont : 'system',
         logoColor:
           input.logoColor || (hasBackground ? '#ffffff' : '#16241f'),
         logoBackground: input.logoBackground || '#0d4a43',

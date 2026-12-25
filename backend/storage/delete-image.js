@@ -14,9 +14,14 @@ export function imagePath(url) {
 
 // Removes one image file. Never throws: a missing file is not an error
 // for the user, and an orphan file only wastes a little space.
-export async function deleteImageFile(url) {
+// storeId must be the owning store's id; the path must start with
+// `${storeId}/` and must not contain '..' (path traversal guard).
+export async function deleteImageFile(url, storeId) {
   const path = imagePath(url)
   if (!path) return
+  if (!storeId) return
+  if (path.includes('..')) return
+  if (!path.startsWith(`${storeId}/`)) return
 
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!serviceKey) return

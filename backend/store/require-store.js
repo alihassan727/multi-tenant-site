@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '../auth/get-current-user'
 import { prisma } from '../prisma'
@@ -5,7 +6,10 @@ import { prisma } from '../prisma'
 // Guard for every admin page. It does the login check and the store lookup
 // in ONE place, so no page repeats it.
 // Returns { user, store }. Sends the user away when either is missing.
-export async function requireStore() {
+// cache(): layout and page share one result per request, so the store
+// lookup runs ONCE per page open.
+export const requireStore = cache(async () => {
+  // These two are one after the other: the store needs the user id.
   const user = await getCurrentUser()
   if (!user) redirect('/login')
 
@@ -17,4 +21,4 @@ export async function requireStore() {
   if (!store) redirect('/create-store')
 
   return { user, store }
-}
+})

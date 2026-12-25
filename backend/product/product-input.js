@@ -2,6 +2,8 @@
 // Used by both create and update, so the rules live in one place.
 // Returns { error } or { data }.
 
+import { isOwnBucketImage } from '../storage/image-url'
+
 const MAX_IMAGES = 5
 const MAX_OPTIONS = 4
 const MAX_VALUES = 20
@@ -17,7 +19,7 @@ function readImages(input) {
   }
 
   for (const url of images) {
-    if (!/^https?:\/\/.+/i.test(url)) {
+    if (!isOwnBucketImage(url)) {
       return { error: 'Every image must be an uploaded file.' }
     }
   }

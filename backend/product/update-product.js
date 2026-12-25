@@ -42,25 +42,24 @@ export async function updateProduct(id, input) {
 
   try {
     await prisma.$transaction([
-      prisma.product.update({
-        where: { id: product.id },
-        data: { ...fields, categoryId: category.id },
-      }),
+      // Clear old rows first; the product update below writes the new ones.
       prisma.productImage.deleteMany({ where: { productId: product.id } }),
       prisma.productOption.deleteMany({ where: { productId: product.id } }),
       prisma.productFilterValue.deleteMany({ where: { productId: product.id } }),
-      prisma.productFilterValue.createMany({
-        data: filters.ids.map((valueId) => ({ productId: product.id, valueId })),
+      // Images, options (with values) and filter links are nested writes,
+      // so they run with the product in ONE query, not one query per row.
+      prisma.product.update({
+        where: { id: product.id },
+        data: {
+          ...fields,
+          categoryId: category.id,
+          images: { create: images },
+          options: { create: options },
+          filterValues: {
+            create: filters.ids.map((valueId) => ({ valueId })),
+          },
+        },
       }),
-      prisma.productImage.createMany({
-        data: images.map((image) => ({ ...image, productId: product.id })),
-      }),
-      // Options need their values nested, so each one is its own query.
-      ...options.map((option) =>
-        prisma.productOption.create({
-          data: { ...option, productId: product.id },
-        })
-      ),
       // Keep a history line when the admin changes the stock in this form.
       ...(product.stock === fields.stock
         ? []
@@ -78,15 +77,13 @@ export async function updateProduct(id, input) {
           ]),
     ])
 
-    // Remove files that the admin took out of the form.
+    // Remove files that the admin took out of the form, all at once.
     const kept = new Set(images.map((image) => image.url))
     const removed = product.images
       .map((image) => image.url)
       .filter((url) => !kept.has(url))
 
-    for (const url of removed) {
-      await deleteImageFile(url)
-    }
+    await Promise.all(removed.map((url) => deleteImageFile(url, store.id)))
 
     revalidatePath('/dashboard/products')
     revalidatePath(`/dashboard/products/${product.id}`)

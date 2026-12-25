@@ -1,11 +1,19 @@
 // Checks and cleans one advertisement form input.
 // Returns { error } or { data }.
+import { isOwnBucketImage } from '../storage/image-url'
+
 function isHttpUrl(value) {
-  return /^https?:\/\/.+/i.test(value)
+  return /^https?:\/\/[^\s]+$/i.test(value)
 }
 
+// A site path only: "/" is fine, but "//host" and "/\\host" open another site.
 function isSafeHref(value) {
-  return value.startsWith('/') || isHttpUrl(value)
+  if (isHttpUrl(value)) return true
+  return (
+    value.startsWith('/') &&
+    !value.startsWith('//') &&
+    !value.startsWith('/\\')
+  )
 }
 
 export function readAdInput(input) {
@@ -24,7 +32,7 @@ export function readAdInput(input) {
   if (text.length > 200) {
     return { error: 'Text must be 200 characters or fewer.' }
   }
-  if (imageUrl && !isHttpUrl(imageUrl)) {
+  if (imageUrl && !isOwnBucketImage(imageUrl)) {
     return { error: 'Upload an advertisement image first.' }
   }
   if (linkUrl && !isSafeHref(linkUrl)) {

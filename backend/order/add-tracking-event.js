@@ -4,10 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { prisma } from '../prisma'
 import { getCurrentUser } from '../auth/get-current-user'
 import { canChangeStatus, ORDER_STATUSES } from './order-status'
-
-function isHttpUrl(value) {
-  return /^https?:\/\/.+/i.test(value)
-}
+import { isOwnBucketImage } from '../storage/image-url'
 
 // Adds ONE update to an order's delivery timeline and moves the order
 // to that step. The admin writes the note, the time and an optional photo.
@@ -28,7 +25,7 @@ export async function addTrackingEvent(orderId, input) {
   if (note.length > 200) {
     return { ok: false, error: 'The note must be 200 characters or fewer.' }
   }
-  if (imageUrl && !isHttpUrl(imageUrl)) {
+  if (imageUrl && !isOwnBucketImage(imageUrl)) {
     return { ok: false, error: 'The photo link is not valid.' }
   }
 
@@ -43,6 +40,7 @@ export async function addTrackingEvent(orderId, input) {
   // id AND storeId together: another store's order is not found.
   const order = await prisma.order.findFirst({
     where: { id: orderId, storeId: store.id },
+    include: { items: true },
   })
   if (!order) return { ok: false, error: 'Order not found.' }
 
@@ -50,13 +48,25 @@ export async function addTrackingEvent(orderId, input) {
     return { ok: false, error: 'This step is not allowed for this order.' }
   }
 
+  // A cancelled order gives its pieces back to stock (one move per product).
+  const qtyByProduct = new Map()
+  if (status === 'CANCELLED') {
+    for (const item of order.items) {
+      if (!item.productId) continue
+      qtyByProduct.set(
+        item.productId,
+        (qtyByProduct.get(item.productId) || 0) + item.quantity
+      )
+    }
+  }
+
   try {
-    await prisma.$transaction([
-      prisma.order.update({
+    await prisma.$transaction(async (tx) => {
+      await tx.order.update({
         where: { id: order.id },
         data: { status },
-      }),
-      prisma.orderTrackingEvent.create({
+      })
+      await tx.orderTrackingEvent.create({
         data: {
           storeId: store.id,
           orderId: order.id,
@@ -65,8 +75,42 @@ export async function addTrackingEvent(orderId, input) {
           imageUrl: imageUrl || null,
           happenedAt,
         },
-      }),
-    ])
+      })
+
+      if (qtyByProduct.size > 0) {
+        // One query finds every product of this store (deleted ones are skipped).
+        const owned = await tx.product.findMany({
+          where: { id: { in: [...qtyByProduct.keys()] }, storeId: store.id },
+          select: { id: true },
+        })
+        const ownedIds = new Set(owned.map((product) => product.id))
+        const moves = []
+
+        for (const [productId, qty] of qtyByProduct.entries()) {
+          if (!ownedIds.has(productId)) continue
+
+          const updated = await tx.product.update({
+            where: { id: productId },
+            data: { stock: { increment: qty } },
+            select: { stock: true },
+          })
+
+          moves.push({
+            storeId: store.id,
+            productId,
+            type: 'CANCEL',
+            change: qty,
+            stockAfter: updated.stock,
+            note: `Order #${order.orderNumber} cancelled`,
+          })
+        }
+
+        // All history lines in one query instead of one per product.
+        if (moves.length > 0) {
+          await tx.stockMove.createMany({ data: moves })
+        }
+      }
+    })
   } catch (error) {
     console.error('addTrackingEvent failed:', error)
     return { ok: false, error: 'Could not save the update. Please try again.' }

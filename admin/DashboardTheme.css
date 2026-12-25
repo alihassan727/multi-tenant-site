@@ -1,0 +1,277 @@
+/* Admin panel theme.
+   Uses the shared dark tokens from globals.css.
+   Subtle borders, soft depth and short 150ms transitions keep it alive. */
+
+.dash {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body:has(.dash) {
+  background-color: var(--bg);
+  background-image: none;
+}
+
+/* ---------- Cards: slight surface contrast and a soft hover lift ---------- */
+.dash .dash-card,
+.dash .ov-card,
+.dash .ov-stat,
+.dash .product-form {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease, background-color 0.15s ease;
+}
+
+.dash .dash-card:hover,
+.dash .ov-card:hover,
+.dash .ov-stat:hover {
+  border-color: var(--border-strong);
+  background: #141c18;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Stat cards get a thin accent line on top. */
+.dash .ov-stat {
+  border-top: 2px solid var(--primary);
+}
+
+/* ---------- Sidebar reads as a separate panel ---------- */
+.dash .sidebar {
+  background: var(--card-soft);
+  backdrop-filter: blur(8px);
+}
+
+.dash .sidebar-link {
+  transition: background-color 0.15s ease, color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.dash .sidebar-link:hover {
+  background: var(--card);
+  transform: translateX(2px);
+}
+
+.dash .sidebar-link.is-active {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.dash .sidebar-store {
+  background: var(--card);
+}
+
+/* ---------- Form fields ---------- */
+.dash
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not(
+        [type="range"]
+      ):not([type="file"]),
+    select,
+    textarea
+  ) {
+  border-color: var(--border-strong);
+  background: var(--card-soft);
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash ::placeholder,
+.dash input::placeholder,
+.dash textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.dash option {
+  background: var(--card);
+  color: var(--text);
+}
+
+.dash :is(input, select, textarea):focus {
+  border-color: var(--primary-strong);
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* ---------- Buttons ---------- */
+.dash .dash-button {
+  border-color: var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease, transform 0.15s ease;
+}
+
+.dash .dash-button:hover {
+  border-color: var(--primary-strong);
+  background: var(--card-soft);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.dash .dash-button-primary,
+.dash .dash-button-primary:hover {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+}
+
+.dash .dash-button-primary:hover {
+  background: var(--primary-hover);
+}
+
+.dash .sidebar-logout {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.dash .sidebar-logout:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+/* Filter chips were white cards; now they are quiet outlines. */
+.dash .products-chip {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+}
+
+.dash .products-chip:hover {
+  border-color: var(--primary-strong);
+  color: var(--text);
+}
+
+.dash .products-chip.is-active {
+  border-color: var(--border-strong);
+  background: var(--card-soft);
+  color: var(--text);
+}
+
+/* ---------- Small switches and icon buttons ---------- */
+.dash .logo-editor-tabs,
+.dash .logo-editor-segment {
+  background: var(--card-soft);
+}
+
+.dash .feature-remove {
+  background: transparent;
+}
+
+/* ---------- Accent text ---------- */
+.dash .dash-store-address,
+.dash .sidebar-link.is-active {
+  color: var(--primary-strong);
+}
+
+.dash .ov-card-link,
+.dash .ov-order-number {
+  color: var(--text);
+}
+
+.dash a {
+  color: var(--primary-strong);
+}
+
+.dash a:hover {
+  color: #c6e7d7;
+}
+
+.dash .sidebar-link {
+  color: var(--muted);
+}
+
+.dash .ov-order-main {
+  color: var(--text);
+}
+
+.dash .products-name,
+.dash .products-name:hover {
+  color: var(--text);
+}
+
+.dash .products-name:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Status badges ---------- */
+.dash .ov-pill,
+.dash .products-status,
+.dash .order-pill {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.dash .ov-pill.is-pending,
+.dash .order-pill.is-pending {
+  border-color: #4a3c14;
+  background: #2a2410;
+  color: #ffd166;
+}
+
+.dash .ov-pill.is-confirmed,
+.dash .order-pill.is-confirmed {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.dash .ov-pill.is-shipped,
+.dash .order-pill.is-shipped {
+  border-color: #24374a;
+  background: #12202e;
+  color: #8ec5ff;
+}
+
+.dash .ov-pill.is-delivered,
+.dash .order-pill.is-delivered,
+.dash .products-status.is-on {
+  border-color: #2b3a33;
+  background: transparent;
+  color: #9fc4b1;
+}
+
+.dash .ov-pill.is-cancelled,
+.dash .order-pill.is-cancelled {
+  border-color: var(--error-border);
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.dash .products-status.is-off {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ---------- Timeline dots ---------- */
+.dash .order-step-dot {
+  background: var(--card);
+}
+
+.dash .order-status-actions .product-save.is-cancel {
+  background: transparent;
+}
+
+/* ---------- Headings: small, quiet section titles ---------- */
+.dash .ov-card-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Keep motion gentle for users who ask for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .dash .dash-card:hover,
+  .dash .ov-card:hover,
+  .dash .ov-stat:hover,
+  .dash .sidebar-link:hover,
+  .dash .dash-button:hover {
+    transform: none;
+  }
+}

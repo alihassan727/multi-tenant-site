@@ -1,0 +1,247 @@
+/* Shared auth page styles: login, signup, forgot, reset and verify-otp.
+   One card style, one field style, one button style.
+   The tilted outlines on the right are decoration only. */
+
+.auth-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-shell::before,
+.auth-shell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(158, 215, 189, 0.14);
+  border-radius: 28px;
+}
+
+.auth-shell::before {
+  top: 10%;
+  right: -150px;
+  width: 360px;
+  height: 360px;
+  transform: rotate(16deg);
+}
+
+.auth-shell::after {
+  top: 54%;
+  right: -86px;
+  width: 220px;
+  height: 220px;
+  border-radius: 22px;
+  transform: rotate(-12deg);
+}
+
+/* ---------- Card ---------- */
+.auth-shell .auth-card {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 40px);
+  max-width: 440px;
+  margin: 72px auto 110px;
+  padding: 36px 34px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #141b18 0%, #101513 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-shell .auth-title {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: clamp(28px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.auth-shell .auth-subtitle {
+  margin: 0 0 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.auth-shell .auth-subtitle strong {
+  color: var(--text);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.auth-shell .auth-subtitle a {
+  color: var(--primary-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Fields ---------- */
+.auth-shell .auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.auth-shell .auth-label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.auth-shell .auth-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #0b100e;
+  color: var(--text);
+  font-size: 15px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-shell .auth-input::placeholder {
+  color: var(--placeholder);
+}
+
+.auth-shell .auth-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px #0b100e inset;
+}
+
+.auth-shell .auth-input:focus {
+  outline: none;
+  border-color: var(--primary-strong);
+  box-shadow: var(--ring);
+}
+
+/* Room for the Show / Hide button inside the password field. */
+.auth-shell .password-input {
+  padding-right: 74px;
+}
+
+/* Big code field for the email code. */
+.auth-shell .auth-input.is-code {
+  padding: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.auth-shell .auth-input.is-code::placeholder {
+  letter-spacing: 6px;
+}
+
+/* ---------- Buttons and links ---------- */
+.auth-shell .auth-button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary-strong);
+  color: #08120e;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.auth-shell .auth-button:hover:not(:disabled) {
+  background: #c6e7d7;
+}
+
+.auth-shell .auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-shell .auth-forgot {
+  margin: -6px 0 16px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.auth-shell .auth-forgot a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-shell .auth-forgot a:hover {
+  color: var(--primary-strong);
+}
+
+.auth-shell .auth-footer {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.auth-shell .auth-footer a {
+  color: var(--primary-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-shell .auth-footer a:hover {
+  color: #c6e7d7;
+}
+
+.auth-shell .auth-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-strong);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-shell .auth-link:hover {
+  color: #c6e7d7;
+}
+
+.auth-shell .auth-link:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Messages ---------- */
+.auth-shell .auth-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-sm);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.auth-shell .field-error {
+  margin: 4px 0 0;
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .auth-shell::before,
+  .auth-shell::after {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-shell .auth-card {
+    margin: 40px auto 72px;
+    padding: 26px 20px;
+  }
+}

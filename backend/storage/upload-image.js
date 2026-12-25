@@ -3,11 +3,42 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { getCurrentUser } from '../auth/get-current-user'
 import { prisma } from '../prisma'
+import { rateLimit, clientIp } from '../rate-limit'
 
 // Product photos and store images live in one public Supabase Storage bucket.
 const BUCKET = 'product-images'
 const MAX_BYTES = 5 * 1024 * 1024 // 5 MB after the browser compresses the image
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp']
+const EXTENSIONS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+
+// Reads the first bytes of the file to learn its real image type.
+// file.type comes from the browser and can be spoofed, so it is not trusted.
+function detectImageType(bytes) {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return 'image/jpeg'
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return 'image/png'
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    bytes.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'image/webp'
+  }
+  return null
+}
 
 // The service role key can write files. It is used on the server only.
 function storage() {
@@ -47,8 +78,26 @@ async function uploadStoreImageFile(formData) {
   const user = await getCurrentUser()
   if (!user) return { ok: false, error: 'Please login first.' }
 
+  const rl = rateLimit(`upload:${user.id || clientIp()}`, 20, 60 * 1000)
+  if (!rl.ok) return { ok: false, error: 'Too many uploads. Please try again later.' }
+
+  // Before the store is created (/create-store), the logo goes to a pending
+  // folder owned by this user. Every other upload needs an existing store.
   const store = await prisma.store.findUnique({ where: { ownerId: user.id } })
-  if (!store) return { ok: false, error: 'Store not found.' }
+  const folder = store ? store.id : `pending/${user.id}`
+
+  // Cap pending uploads to stop a fresh account from filling the bucket.
+  if (!store) {
+    try {
+      const client = storage()
+      const { data: existing } = await client.storage.from(BUCKET).list(folder)
+      if (Array.isArray(existing) && existing.length >= 5) {
+        return { ok: false, error: 'Too many pending images. Finish creating your store first.' }
+      }
+    } catch {
+      // Ignore listing errors; upload will still be attempted.
+    }
+  }
 
   const file = formData.get('file')
   if (!file || typeof file === 'string' || file.size === 0) {
@@ -62,17 +111,22 @@ async function uploadStoreImageFile(formData) {
   }
 
   try {
+    const bytes = Buffer.from(await file.arrayBuffer())
+    const detectedType = detectImageType(bytes)
+    if (!ALLOWED.includes(detectedType)) {
+      return { ok: false, error: 'Use a real JPG, PNG or WebP image.' }
+    }
+
     const client = storage()
     await ensureBucket(client)
 
-    const bytes = Buffer.from(await file.arrayBuffer())
-    // Folder per store keeps files apart.
-    const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
-    const path = `${store.id}/${name}`
+    // Folder per store keeps files apart. Extension follows the real type.
+    const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${EXTENSIONS[detectedType]}`
+    const path = `${folder}/${name}`
 
     const { error } = await client.storage
       .from(BUCKET)
-      .upload(path, bytes, { contentType: file.type, upsert: false })
+      .upload(path, bytes, { contentType: detectedType, upsert: false })
 
     if (error) return { ok: false, error: 'Upload failed. Please try again.' }
 
