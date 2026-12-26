@@ -24,4 +24,8 @@
 .sfo-est-label { margin: 0 0 2px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .sfo-est-date { margin: 0; font-size: 15px; font-weight: 600; }
 .sfo-back + .sfo-back { margin-left: 14px; }
+.sfo-cancel { margin: 18px 0 6px; padding: 12px 14px; border: 1px solid var(--error-border); border-radius: var(--radius); background: var(--error-soft); }
+.sfo-cancel-note { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.sfo-cancel-btn { padding: 8px 14px; border: 1px solid var(--error); border-radius: var(--radius); background: var(--error); color: #fff; font-weight: 600; cursor: pointer; }
+.sfo-cancel-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 @media (max-width: 560px) { .sfo-card { margin: 24px auto 56px; padding: 18px; } }

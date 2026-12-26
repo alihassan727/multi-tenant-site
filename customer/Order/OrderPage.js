@@ -10,6 +10,7 @@ import { orderStatusLabel, ORDER_STEPS } from '../../backend/order/order-status'
 import StorefrontNav from '../StorefrontNav/StorefrontNav'
 import { storeThemeStyle } from '../StorefrontTheme/StorefrontTheme'
 import OrderTimeline from '../../shared/OrderTimeline/OrderTimeline'
+import CancelOrderButton from './CancelOrderButton'
 import './StorefrontOrder.css'
 import '../StorefrontNav/StorefrontNav.css'
 import '../../shared/OrderTimeline/OrderTimeline.css'
@@ -21,6 +22,19 @@ export default async function CustomerOrderPage({ params, searchParams }) {
   const order = await getOrder(store.id, params.id)
   if (!order) notFound()
 
+  const token = typeof searchParams?.token === 'string' ? searchParams.token : ''
+
+  // Customer may cancel a PENDING order within 30 minutes of placing it.
+  const CANCEL_WINDOW_MS = 30 * 60 * 1000
+  const orderAgeMs = Date.now() - new Date(order.createdAt).getTime()
+  const canCancel =
+    order.status === 'PENDING' &&
+    orderAgeMs >= 0 &&
+    orderAgeMs <= CANCEL_WINDOW_MS
+  const cancelMinutesLeft = canCancel
+    ? Math.max(1, Math.ceil((CANCEL_WINDOW_MS - orderAgeMs) / 60000))
+    : 0
+
   // Access control: only the owning store, the buying customer, or a guest
   // with the secret tracking token may view this order.
   const user = await getCurrentUser()
@@ -31,8 +45,6 @@ export default async function CustomerOrderPage({ params, searchParams }) {
     const customer = await getCurrentCustomer(store.id)
     if (customer && customer.id === order.customerId) allowed = true
   } else {
-    const token =
-      typeof searchParams?.token === 'string' ? searchParams.token : ''
     if (token && order.trackingToken && token === order.trackingToken) {
       allowed = true
     }
@@ -125,6 +137,15 @@ export default async function CustomerOrderPage({ params, searchParams }) {
             <p className="sfo-info">{order.address}</p>
             {order.note ? <p className="sfo-info">Note: {order.note}</p> : null}
           </div>
+
+          {canCancel ? (
+            <CancelOrderButton
+              storeSlug={store.slug}
+              orderId={order.id}
+              token={token}
+              minutesLeft={cancelMinutesLeft}
+            />
+          ) : null}
 
           <Link className="sfo-back" href={`${base}/account/reviews`}>
             {order.status === 'DELIVERED' ? 'Write a review →' : 'My reviews →'}
