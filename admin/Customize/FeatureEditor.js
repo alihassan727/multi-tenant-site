@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import { saveFeatures } from '../../backend/store/save-features'
 import { useFormLock } from '../../shared/SubmitLock/useSubmitLock'
-import { onInvalid } from '../../shared/Validation/validation'
+import { newRowKey, onInvalid } from '../../shared/Validation/validation'
 
 const MAX_FEATURES = 8
 
@@ -69,7 +69,7 @@ export default function FeatureEditor({ features }) {
 
   function addRow() {
     if (fields.length >= MAX_FEATURES) return
-    append({ key: crypto.randomUUID(), title: '', text: '' })
+    append({ key: newRowKey(), title: '', text: '' })
   }
 
   async function onSubmit(values) {

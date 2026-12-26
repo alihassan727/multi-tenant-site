@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { newRowKey } from '../../shared/Validation/validation'
 
 // One option group: a name and its values.
 // The admin decides the words, so it works for any product.
@@ -109,7 +110,7 @@ export default function ProductOptions({ options, onChange, max = 4 }) {
     if (options.length >= max) return
     onChange([
       ...options,
-      { key: crypto.randomUUID(), name: '', values: [] },
+      { key: newRowKey(), name: '', values: [] },
     ])
   }
 

@@ -6,6 +6,7 @@ import SiteNav from '../../../shared/SiteNav/SiteNav'
 import '../../../admin/Auth/StoreForm.css'
 import '../../../admin/Auth/LogoEditor.css'
 import '../../../shared/StoreLogo/StoreLogo.css'
+import '../../../shared/ImagePicker/ImagePicker.css'
 
 export const metadata = {
   title: 'Create store',

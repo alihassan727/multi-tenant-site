@@ -12,7 +12,7 @@ import ProductImages from './ProductImages'
 import ProductOptions from './ProductOptions'
 import FilterPick from '../Filters/FilterPick'
 import { useFormLock } from '../../shared/SubmitLock/useSubmitLock'
-import { onInvalid, wholeNumber } from '../../shared/Validation/validation'
+import { newRowKey, onInvalid, wholeNumber } from '../../shared/Validation/validation'
 
 // Validation rules for the product form.
 // The price and stock are typed as text, so they are checked as text first.
@@ -53,7 +53,7 @@ function toEditorOptions(product) {
   if (!product || !Array.isArray(product.options)) return []
 
   return product.options.map((option) => ({
-    key: crypto.randomUUID(),
+    key: newRowKey(),
     name: option.name,
     values: [...option.values],
   }))

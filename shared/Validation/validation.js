@@ -5,6 +5,16 @@ import { toast } from 'sonner'
 
 const HTTP_URL = /^https?:\/\/.+/i
 
+// Unique key for a dynamic form row.
+// crypto.randomUUID only exists on HTTPS (and localhost), so plain HTTP
+// deployments use a timestamp + random number instead.
+export function newRowKey() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
 // Optional text that must be an uploaded http(s) link when it is not empty.
 export function optionalHttpUrl(message) {
   return z

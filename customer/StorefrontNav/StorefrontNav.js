@@ -11,21 +11,14 @@ export default async function StorefrontNav({ store }) {
   const base = `/store/${store.slug}`
   const customer = await getCurrentCustomer(store.id)
 
-  // An image logo sits next to the name. A text logo is the brand mark
-  // from Store settings, so it replaces the plain name.
+  // The logo is the brand mark for both text and image logos.
+  // No extra store name next to it.
   const hasImageLogo = store.logoType === 'IMAGE' && Boolean(store.logoImageUrl)
 
   return (
     <header className="sf-nav">
       <Link className="sf-nav-brand" href={base}>
-        {hasImageLogo ? (
-          <>
-            <StoreLogo store={store} size={28} />
-            <span className="sf-nav-name">{store.name}</span>
-          </>
-        ) : (
-          <StoreLogo store={store} size={36} />
-        )}
+        <StoreLogo store={store} size={hasImageLogo ? 40 : 36} />
       </Link>
 
       <nav className="sf-nav-links">
