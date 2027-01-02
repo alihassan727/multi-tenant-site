@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr'
 import { getSubdomain } from './backend/tenancy/get-subdomain'
 import { isReservedSlug } from './backend/tenancy/reserved-slugs'
 import { cookieDomain } from './backend/supabase/cookie-domain'
+import { storageKey } from './backend/supabase/storage-key'
 
 // Sends the user to another page and keeps the refreshed login cookies.
 function redirectWithCookies(request, response, pathname) {
@@ -33,13 +34,26 @@ export async function middleware(request) {
   let response = NextResponse.next({ request })
   const domain = cookieDomain()
 
+  // Storefront pages use the customer cookie; main-site pages use the admin
+  // cookie. Each side refreshes (and reads) only its own session, so the two
+  // logins never overwrite each other in the same browser.
+  const host = request.headers.get('host') || ''
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || ''
+  const subdomain = getSubdomain(host, rootDomain)
+  const isStorePage = pathname === '/store' || pathname.startsWith('/store/')
+  const isStoreHost = Boolean(subdomain && !isReservedSlug(subdomain))
+  const side = isStorePage || isStoreHost ? 'customer' : 'admin'
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
-      // Share the login cookie between the main site and store subdomains
-      // in production. In development the domain stays empty (host-only).
-      ...(domain ? { cookieOptions: { domain } } : {}),
+      // Same domain on main site and store subdomains in production.
+      // In development the domain stays empty (host-only).
+      cookieOptions: {
+        name: storageKey(side),
+        ...(domain ? { domain } : {}),
+      },
       cookies: {
         getAll() {
           return request.cookies.getAll()
@@ -72,10 +86,6 @@ export async function middleware(request) {
 
   // Store subdomain: my-shop.localhost:3000 -> /store/my-shop
   // The address in the browser does not change (rewrite, not redirect).
-  const host = request.headers.get('host') || ''
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || ''
-  const subdomain = getSubdomain(host, rootDomain)
-
   if (subdomain && !isReservedSlug(subdomain) && pathname === '/') {
     const url = request.nextUrl.clone()
     url.pathname = `/store/${subdomain}`
@@ -89,9 +99,7 @@ export async function middleware(request) {
   }
 
   // Main-site guard. Store pages (/store/...) have their own customer login.
-  const isStorePage = pathname === '/store' || pathname.startsWith('/store/')
-
-  if (authChecked && !isStorePage) {
+  if (authChecked && !isStorePage && !isStoreHost) {
     const isProtected =
       pathname === '/dashboard' ||
       pathname.startsWith('/dashboard/') ||

@@ -63,6 +63,30 @@
   color: var(--hover-accent);
 }
 
+/* Log out button in the top bar: same look as the nav links. */
+.sf-nav-logout {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sf-nav-logout:hover {
+  background: var(--primary-soft);
+  color: var(--hover-accent);
+}
+
+.sf-nav-logout:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 @media (max-width: 640px) {
   .sf-nav {
     padding: 11px 16px;
@@ -73,7 +97,8 @@
     font-size: 13.5px;
   }
 
-  .sf-nav-link {
+  .sf-nav-link,
+  .sf-nav-logout {
     padding: 6px 9px;
     font-size: 12.5px;
   }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -48,6 +48,12 @@ export default function CheckoutForm({
   // cart or the payment method changes. The order uses the same calculation.
   const [preview, setPreview] = useState(null)
   const [previewLoading, setPreviewLoading] = useState(false)
+
+  // Order lock: stays ON after a successful order until the page changes,
+  // so the button never turns on again and makes a second order.
+  const [submitting, setSubmitting] = useState(false)
+  const submitLock = useRef(false)
+  const idempotencyKey = useRef(null)
   const activeMethod = hasMethod ? paymentMethod : 'COD'
   const itemsKey = items
     .map((item) => `${item.productId}:${item.quantity}`)
@@ -94,31 +100,60 @@ export default function CheckoutForm({
     },
   })
 
+  function unlock() {
+    submitLock.current = false
+    setSubmitting(false)
+  }
+
   async function onSubmit(values) {
+    if (submitLock.current) return
     if (items.length === 0) {
       toast.error('Your cart is empty.')
       return
     }
 
+    submitLock.current = true
+    setSubmitting(true)
+
+    // One key per checkout attempt. The server returns the same order for
+    // this key, so a retry or a double request cannot make two orders.
+    if (!idempotencyKey.current) {
+      idempotencyKey.current =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random()
+              .toString(36)
+              .slice(2)}`
+    }
+
     const method = hasMethod ? paymentMethod : 'COD'
 
-    const result = await createOrder(storeSlug, {
-      items: items.map((item) => ({
-        productId: item.productId,
-        quantity: item.quantity,
-        options: item.options,
-      })),
-      customer: {
-        fullName: values.fullName,
-        phone: values.phone,
-        email: values.email,
-        address: values.address,
-        note: values.note,
-      },
-      paymentMethod: method,
-    })
+    let result
+    try {
+      result = await createOrder(storeSlug, {
+        items: items.map((item) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          options: item.options,
+        })),
+        customer: {
+          fullName: values.fullName,
+          phone: values.phone,
+          email: values.email,
+          address: values.address,
+          note: values.note,
+        },
+        paymentMethod: method,
+        idempotencyKey: idempotencyKey.current,
+      })
+    } catch {
+      unlock()
+      toast.error('Could not place the order. Please try again.')
+      return
+    }
 
     if (!result || !result.ok) {
+      unlock()
       toast.error((result && result.error) || 'Could not place the order.')
       return
     }
@@ -130,11 +165,16 @@ export default function CheckoutForm({
     const orderUrl = `${base}/order/${result.orderId}${token}`
 
     if (result.paymentMethod === 'SAFEPAY') {
-      const payment = await startSafepayCheckout(
-        storeSlug,
-        result.orderId,
-        result.trackingToken || ''
-      )
+      let payment
+      try {
+        payment = await startSafepayCheckout(
+          storeSlug,
+          result.orderId,
+          result.trackingToken || ''
+        )
+      } catch {
+        payment = null
+      }
 
       if (payment && payment.ok && payment.checkoutUrl) {
         toast.success(`Order #${result.orderNumber} placed. Opening Safepay...`)
@@ -310,9 +350,9 @@ export default function CheckoutForm({
         <button
           className="checkout-button"
           type="submit"
-          disabled={isSubmitting || !hasMethod}
+          disabled={submitting || isSubmitting || !hasMethod}
         >
-          {isSubmitting
+          {submitting || isSubmitting
             ? 'Placing order...'
             : paymentMethod === 'SAFEPAY' && safepayEnabled
               ? 'Place order and pay'

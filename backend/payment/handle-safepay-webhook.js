@@ -3,7 +3,6 @@ import { revalidatePath } from 'next/cache'
 import { prisma } from '../prisma'
 import { decryptSecret } from '../../lib/crypto/payment-secrets'
 import { verifyWebhookSignature } from './verify-webhook'
-import { sendSafepayReceiptEmail } from '../email/send-email'
 
 // Processes one Safepay webhook for ONE store.
 // Returns { ok, status } for the HTTP response. Never logs payloads or secrets.
@@ -89,10 +88,9 @@ export async function handleSafepayWebhook({ storeId, rawBody, signature }) {
     // review/refund. The order stays CANCELLED. Stock is NOT re-deducted
     // automatically; the owner decides to refund or fulfil it manually.
     const latePayment = order.status === 'CANCELLED'
-    let receiptDue = false
 
     try {
-      receiptDue = await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx) => {
         // Atomic guard: only one webhook can move the order to PAID.
         // A FAILED or CANCELLED order can still become PAID here.
         const updated = await tx.order.updateMany({
@@ -103,7 +101,7 @@ export async function handleSafepayWebhook({ storeId, rawBody, signature }) {
             ...(latePayment ? { paidAfterExpiry: true } : {}),
           },
         })
-        if (updated.count !== 1) return false
+        if (updated.count !== 1) return
 
         if (latePayment) {
           await tx.orderTrackingEvent.create({
@@ -114,8 +112,7 @@ export async function handleSafepayWebhook({ storeId, rawBody, signature }) {
               note: 'Paid after expiry - needs manual review/refund',
             },
           })
-          // Late payments need manual review: no receipt email.
-          return false
+          return
         }
 
         // Paid order moves Pending -> Confirmed, same rule as the admin flow.
@@ -135,32 +132,9 @@ export async function handleSafepayWebhook({ storeId, rawBody, signature }) {
             })
           }
         }
-
-        return true
       })
     } catch {
       return { ok: false, status: 500 }
-    }
-
-    // Receipt email only after a normal PAID webhook (never for failed,
-    // unpaid, expired or late-payment orders). A failed email never fails
-    // the webhook: the payment is already saved.
-    if (receiptDue && order.customerEmail) {
-      try {
-        const mail = await sendSafepayReceiptEmail({
-          storeName: order.store.name,
-          storeSlug: order.store.slug,
-          order,
-        })
-        if (mail && !mail.ok) {
-          console.error('Safepay receipt email not sent:', mail.error)
-        }
-      } catch (error) {
-        console.error(
-          'Safepay receipt email failed:',
-          error && error.message ? error.message : error
-        )
-      }
     }
   } else {
     // payment.failed: mark FAILED, but never touch PAID or CANCELLED.

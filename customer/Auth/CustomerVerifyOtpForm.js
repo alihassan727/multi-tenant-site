@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { createClient } from '../../backend/supabase/client'
+import { createCustomerClient } from '../../backend/supabase/customer-client'
 import { ensureCustomer } from '../../backend/customer/ensure-customer'
 import { useFormLock } from '../../shared/SubmitLock/useSubmitLock'
 import { onInvalid } from '../../shared/Validation/validation'
@@ -22,7 +22,7 @@ const schema = z.object({
 })
 
 export default function CustomerVerifyOtpForm({ storeSlug, storeId, email, name }) {
-  const supabase = createClient()
+  const supabase = createCustomerClient()
   const lock = useFormLock()
   const resendLock = useFormLock()
   const [resending, setResending] = useState(false)
@@ -48,6 +48,8 @@ export default function CustomerVerifyOtpForm({ storeSlug, storeId, email, name 
 
   async function onSubmit(values) {
     if (!lock.tryLock()) return
+
+    // Customer cookie only: a main-site admin login stays untouched.
 
     const token = values.code.replace(/\D/g, '')
 

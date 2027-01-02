@@ -5,7 +5,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { createClient } from '../../backend/supabase/client'
+import { createCustomerClient } from '../../backend/supabase/customer-client'
 import PasswordInput from '../../shared/PasswordInput/PasswordInput'
 import { ensureCustomer } from '../../backend/customer/ensure-customer'
 import { useFormLock } from '../../shared/SubmitLock/useSubmitLock'
@@ -22,7 +22,7 @@ const schema = z.object({
 })
 
 export default function CustomerLoginForm({ storeSlug, storeId }) {
-  const supabase = createClient()
+  const supabase = createCustomerClient()
   const lock = useFormLock()
   const base = `/store/${storeSlug}`
 

@@ -1,13 +1,14 @@
 'use server'
 
 import { prisma } from '../prisma'
-import { getCurrentUser } from '../auth/get-current-user'
+import { getCurrentCustomerUser } from './get-current-customer-user'
 
-// Make sure the logged-in auth user has a Customer row for this store.
+// Make sure the logged-in storefront user has a Customer row for this store.
 // Creates it on first use (signup or first login). Returns the Customer.
+// Reads the customer cookie only, so an admin login is never used here.
 // The email always comes from the verified Supabase user, never from the client.
 export async function ensureCustomer(storeId, fullName) {
-  const user = await getCurrentUser()
+  const user = await getCurrentCustomerUser()
   if (!user) return null
 
   const name =

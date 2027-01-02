@@ -279,12 +279,9 @@ model Order {
   // Safepay tracker token (track_...). Null for COD orders.
   safepayTracker String?
   paidAt         DateTime?
-  // COD orders: secret token in the confirmation email link.
-  // Null for Safepay orders and old orders.
-  confirmToken String? @unique
-  // COD orders: deadline to confirm (createdAt + 24 hours).
-  // Null for Safepay orders and old orders (old orders never auto-cancel).
-  confirmExpiresAt DateTime?
+  // Client key that stops one checkout from making two orders.
+  // Same store + same key = one order. Null for old orders.
+  idempotencyKey String?
   // Safepay orders: deadline to finish payment (createdAt + 15 minutes).
   // Null for COD orders. A retry never extends it.
   paymentExpiresAt DateTime?
@@ -301,10 +298,10 @@ model Order {
   updatedAt     DateTime    @updatedAt
 
   @@unique([storeId, orderNumber])
+  @@unique([storeId, idempotencyKey])
   @@index([storeId])
   @@index([safepayTracker])
   @@index([paymentExpiresAt])
-  @@index([confirmExpiresAt])
 }
 
 // Payment settings of ONE store (1:1 with Store).

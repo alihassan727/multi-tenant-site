@@ -2,19 +2,32 @@
 
 import { revalidatePath } from 'next/cache'
 import { prisma } from '../prisma'
-import { getCurrentUser } from '../auth/get-current-user'
 import { getCurrentCustomer } from '../customer/get-current-customer'
 import { rateLimit, clientIp } from '../rate-limit'
 import { salePrice } from '../sale/sale-price'
 import { activeDiscount } from './order-pricing'
 import { calculateDeliveryCharge } from '../delivery/calculate-delivery'
 import { PAYMENT_WINDOW_MS } from '../payment/expire-safepay-orders'
-import { COD_CONFIRM_WINDOW_MS } from './expire-cod-orders'
-import { sendCodConfirmationEmail } from '../email/send-email'
 import crypto from 'crypto'
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0
+}
+
+function orderResult(order) {
+  const result = {
+    ok: true,
+    orderId: order.id,
+    orderNumber: order.orderNumber,
+    paymentMethod: order.paymentMethod,
+  }
+  if (order.trackingToken) result.trackingToken = order.trackingToken
+  return result
+}
+
+function uniqueTarget(error) {
+  const target = error && error.meta && error.meta.target
+  return Array.isArray(target) ? target.join(',') : String(target || '')
 }
 
 // Creates an order for one store from the cart items.
@@ -31,6 +44,20 @@ export async function createOrder(storeSlug, payload) {
       include: { paymentSettings: true, deliverySettings: true },
     })
     if (!store) return { ok: false, error: 'Store not found.' }
+
+    // Idempotency key: a retry of the same checkout returns the SAME order
+    // instead of making a second one. Invalid or missing key = old behaviour.
+    const rawKey =
+      payload && typeof payload.idempotencyKey === 'string'
+        ? payload.idempotencyKey.trim()
+        : ''
+    const idempotencyKey = /^[A-Za-z0-9_-]{8,100}$/.test(rawKey) ? rawKey : null
+    if (idempotencyKey) {
+      const existing = await prisma.order.findFirst({
+        where: { storeId: store.id, idempotencyKey },
+      })
+      if (existing) return orderResult(existing)
+    }
 
     const items = Array.isArray(payload && payload.items) ? payload.items : []
     if (items.length === 0) return { ok: false, error: 'Your cart is empty.' }
@@ -65,13 +92,9 @@ export async function createOrder(storeSlug, payload) {
     if (phone.length < 5) return { ok: false, error: 'Please enter your phone number.' }
     if (address.length < 5) return { ok: false, error: 'Please enter your address.' }
 
-    // Resolve logged-in customer (optional).
-    const user = await getCurrentUser()
-    let customerId = null
-    if (user) {
-      const customer = await getCurrentCustomer(store.id)
-      if (customer) customerId = customer.id
-    }
+    // Resolve logged-in storefront customer (optional).
+    const customer = await getCurrentCustomer(store.id)
+    const customerId = customer ? customer.id : null
 
     // Validate quantity per line first.
     for (const item of items) {
@@ -166,11 +189,6 @@ export async function createOrder(storeSlug, payload) {
 
     const trackingToken = customerId ? null : crypto.randomUUID()
 
-    // COD orders get a secret confirmation link, valid for 24 hours.
-    // Safepay orders are confirmed by the payment itself (no link).
-    const confirmToken =
-      paymentMethod === 'COD' ? crypto.randomBytes(24).toString('hex') : null
-
     // Create order + items + stock changes in one transaction, with retry on
     // orderNumber collision (P2002).
     let order = null
@@ -192,6 +210,7 @@ export async function createOrder(storeSlug, payload) {
               storeId: store.id,
               customerId,
               trackingToken,
+              idempotencyKey,
               orderNumber: nextNumber,
               customerName: fullName,
               customerPhone: phone,
@@ -209,11 +228,6 @@ export async function createOrder(storeSlug, payload) {
               paymentExpiresAt:
                 paymentMethod === 'SAFEPAY'
                   ? new Date(createdAt.getTime() + PAYMENT_WINDOW_MS)
-                  : null,
-              confirmToken,
-              confirmExpiresAt:
-                paymentMethod === 'COD'
-                  ? new Date(createdAt.getTime() + COD_CONFIRM_WINDOW_MS)
                   : null,
               items: {
                 create: lines.map((line) => ({
@@ -266,12 +280,17 @@ export async function createOrder(storeSlug, payload) {
         })
         break
       } catch (error) {
-        if (
-          error &&
-          error.code === 'P2002' &&
-          Array.isArray(error.meta && error.meta.target) &&
-          error.meta.target.includes('orderNumber')
-        ) {
+        const target = uniqueTarget(error)
+        if (error && error.code === 'P2002' && target.includes('idempotencyKey')) {
+          // Two identical requests raced: the other one made the order.
+          const existing = await prisma.order.findFirst({
+            where: { storeId: store.id, idempotencyKey },
+          })
+          if (existing) return orderResult(existing)
+          lastError = error
+          continue
+        }
+        if (error && error.code === 'P2002' && target.includes('orderNumber')) {
           lastError = error
           continue
         }
@@ -296,45 +315,7 @@ export async function createOrder(storeSlug, payload) {
     revalidatePath('/dashboard')
     revalidatePath('/dashboard/inventory')
 
-    // COD: email the customer the Confirm Order link. A failed email never
-    // fails the order: the order page still shows the order.
-    if (paymentMethod === 'COD' && email && confirmToken) {
-      try {
-        const mail = await sendCodConfirmationEmail({
-          storeName: store.name,
-          storeSlug: store.slug,
-          order: {
-            id: order.id,
-            orderNumber: order.orderNumber,
-            customerName: fullName,
-            customerEmail: email,
-            subtotal,
-            deliveryCharge,
-            total,
-            items: lines,
-          },
-          confirmToken,
-          expiresAt: order.confirmExpiresAt,
-        })
-        if (mail && !mail.ok) {
-          console.error('COD confirmation email not sent:', mail.error)
-        }
-      } catch (error) {
-        console.error(
-          'COD confirmation email failed:',
-          error && error.message ? error.message : error
-        )
-      }
-    }
-
-    const result = {
-      ok: true,
-      orderId: order.id,
-      orderNumber: order.orderNumber,
-      paymentMethod: order.paymentMethod,
-    }
-    if (trackingToken) result.trackingToken = trackingToken
-    return result
+    return orderResult(order)
   } catch (error) {
     console.error('createOrder failed:', error)
     return { ok: false, error: 'Could not place the order. Please try again.' }

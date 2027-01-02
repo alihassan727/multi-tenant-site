@@ -1,10 +1,8 @@
 import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 import { expireUnpaidSafepayOrders } from '../../../../backend/payment/expire-safepay-orders'
-import { expireUnconfirmedCodOrders } from '../../../../backend/order/expire-cod-orders'
 
-// Cron endpoint: cancels unpaid Safepay orders whose 15 minute window passed,
-// and COD orders that were not confirmed within 24 hours.
+// Cron endpoint: cancels unpaid Safepay orders whose 15 minute window passed.
 // Needs the header "Authorization: Bearer <CRON_SECRET>".
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -35,13 +33,10 @@ export async function POST(request) {
 
   try {
     const result = await expireUnpaidSafepayOrders()
-    const cod = await expireUnconfirmedCodOrders()
     return NextResponse.json({
       ok: true,
       checked: result.checked,
       cancelled: result.cancelled,
-      codChecked: cod.checked,
-      codCancelled: cod.cancelled,
     })
   } catch {
     console.error('Cron expire-orders failed.')

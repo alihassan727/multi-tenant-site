@@ -2,14 +2,16 @@
 
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { createClient } from '../../backend/supabase/client'
+import { createCustomerClient } from '../../backend/supabase/customer-client'
 
 export default function CustomerLogoutButton({ storeSlug }) {
   const router = useRouter()
-  const supabase = createClient()
+  const supabase = createCustomerClient()
 
   async function handleLogout() {
-    const { error } = await supabase.auth.signOut()
+    // scope 'local': clear only the customer cookie. The admin login in the
+    // same browser stays logged in.
+    const { error } = await supabase.auth.signOut({ scope: 'local' })
     if (error) {
       toast.error(error.message)
       return

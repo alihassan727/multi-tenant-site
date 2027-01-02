@@ -3,6 +3,7 @@ import StoreLogo from '../../shared/StoreLogo/StoreLogo'
 import { getCurrentCustomer } from '../../backend/customer/get-current-customer'
 import CartLink from '../Cart/CartLink'
 import ThemeToggle from '../ThemeToggle/ThemeToggle'
+import StorefrontLogoutButton from './StorefrontLogoutButton'
 import './StorefrontNav.css'
 
 // Top bar of the customer website. Same on every storefront page.
@@ -31,9 +32,12 @@ export default async function StorefrontNav({ store }) {
         <CartLink storeSlug={store.slug} />
         <ThemeToggle />
         {customer ? (
-          <Link className="sf-nav-link" href={`${base}/account`}>
-            Account
-          </Link>
+          <>
+            <Link className="sf-nav-link" href={`${base}/account`}>
+              Account
+            </Link>
+            <StorefrontLogoutButton storeSlug={store.slug} />
+          </>
         ) : (
           <Link className="sf-nav-link" href={`${base}/login`}>
             Login
