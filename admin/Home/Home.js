@@ -6,6 +6,7 @@ import { getCurrentUser } from '../../backend/auth/get-current-user'
 import { prisma } from '../../backend/prisma'
 import StoreLogo from '../../shared/StoreLogo/StoreLogo'
 import SiteNav from '../../shared/SiteNav/SiteNav'
+import PlatformFooter from '../../shared/PlatformFooter/PlatformFooter'
 import ScrollReveal from './ScrollReveal'
 
 export default async function HomePage() {
@@ -234,6 +235,7 @@ export default async function HomePage() {
           </section>
         )}
       </div>
+      <PlatformFooter />
     </main>
   )
 }

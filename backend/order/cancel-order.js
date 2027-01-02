@@ -4,6 +4,10 @@ import { revalidatePath } from 'next/cache'
 import { prisma } from '../prisma'
 import { getCurrentUser } from '../auth/get-current-user'
 import { getCurrentCustomer } from '../customer/get-current-customer'
+import {
+  groupOrderQuantities,
+  restoreOrderStock,
+} from './restore-order-stock'
 
 const CANCEL_WINDOW_MS = 30 * 60 * 1000
 
@@ -35,6 +39,19 @@ export async function cancelOrder(storeSlug, orderId, token) {
   }
   if (!allowed) return { ok: false, error: 'You cannot cancel this order.' }
 
+  // A paid order must not be cancelled here.
+  if (order.paymentStatus === 'PAID') {
+    return { ok: false, error: 'This order is already paid.' }
+  }
+
+  // Online payment orders need a refund check, so the store handles them.
+  if (order.paymentMethod === 'SAFEPAY') {
+    return {
+      ok: false,
+      error: 'Online payment orders cannot be cancelled here. Please contact the store.',
+    }
+  }
+
   // Only PENDING orders can be cancelled by the customer.
   if (order.status !== 'PENDING') {
     return { ok: false, error: 'This order can no longer be cancelled.' }
@@ -47,14 +64,7 @@ export async function cancelOrder(storeSlug, orderId, token) {
   }
 
   // Restore stock: group quantities per product.
-  const qtyByProduct = new Map()
-  for (const item of order.items) {
-    if (!item.productId) continue
-    qtyByProduct.set(
-      item.productId,
-      (qtyByProduct.get(item.productId) || 0) + item.quantity
-    )
-  }
+  const qtyByProduct = groupOrderQuantities(order.items)
 
   try {
     await prisma.$transaction(async (tx) => {
@@ -77,35 +87,12 @@ export async function cancelOrder(storeSlug, orderId, token) {
         },
       })
 
-      if (qtyByProduct.size > 0) {
-        const owned = await tx.product.findMany({
-          where: { id: { in: [...qtyByProduct.keys()] }, storeId: store.id },
-          select: { id: true },
-        })
-        const ownedIds = new Set(owned.map((product) => product.id))
-        const moves = []
-
-        for (const [productId, qty] of qtyByProduct.entries()) {
-          if (!ownedIds.has(productId)) continue
-          const updatedProduct = await tx.product.update({
-            where: { id: productId },
-            data: { stock: { increment: qty } },
-            select: { stock: true },
-          })
-          moves.push({
-            storeId: store.id,
-            productId,
-            type: 'CANCEL',
-            change: qty,
-            stockAfter: updatedProduct.stock,
-            note: `Order #${order.orderNumber} cancelled by customer`,
-          })
-        }
-
-        if (moves.length > 0) {
-          await tx.stockMove.createMany({ data: moves })
-        }
-      }
+      // Same shared stock restore helper as the expiry cancel.
+      await restoreOrderStock(tx, {
+        storeId: store.id,
+        qtyByProduct,
+        note: `Order #${order.orderNumber} cancelled by customer`,
+      })
     })
   } catch (error) {
     if (String(error && error.message) === 'ALREADY_CHANGED') {

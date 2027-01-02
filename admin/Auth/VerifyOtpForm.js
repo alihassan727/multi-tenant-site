@@ -25,7 +25,8 @@ export default function VerifyOtpForm({ email }) {
   const lock = useFormLock()
   const resendLock = useFormLock()
   const [resending, setResending] = useState(false)
-  const [cooldown, setCooldown] = useState(0)
+  // Start at 60 so the user waits before sending another code.
+  const [cooldown, setCooldown] = useState(60)
 
   // Wait 60 seconds between resends, so Supabase rate limits are not hit.
   useEffect(() => {
@@ -143,12 +144,14 @@ export default function VerifyOtpForm({ email }) {
           onClick={handleResend}
           disabled={resending || cooldown > 0}
         >
-          {resending
-            ? 'Sending...'
-            : cooldown > 0
-              ? `Send a new code (${cooldown}s)`
-              : 'Send a new code'}
+          {resending ? 'Sending...' : 'Send a new code'}
         </button>
+      </p>
+
+      <p className="auth-timer">
+        {cooldown > 0
+          ? `You can send a new code in ${cooldown}s.`
+          : 'You can send a new code now.'}
       </p>
     </div>
   )

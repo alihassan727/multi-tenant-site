@@ -30,6 +30,46 @@ enum TicketStatus {
   CLOSED
 }
 
+// Safepay account mode of a store.
+enum SafepayMode {
+  SANDBOX
+  PRODUCTION
+}
+
+// How the customer pays.
+enum PaymentMethod {
+  COD
+  SAFEPAY
+}
+
+// Where the payment of an order stands.
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+}
+
+// Which payment methods a delivery charge applies to.
+enum DeliveryAppliesTo {
+  COD
+  ONLINE
+  BOTH
+}
+
+// How charges of several products combine in one order.
+enum DeliveryCombineMode {
+  HIGHEST
+  SUM
+}
+
+// How a product's delivery charge is set.
+enum DeliveryChargeMode {
+  STORE_DEFAULT
+  CUSTOM
+  FREE
+}
+
 // Why a product's stock changed.
 // MANUAL = the admin typed a new number. SALE = an order took pieces.
 // CANCEL = a cancelled order gave the pieces back.
@@ -110,6 +150,10 @@ model Store {
   reviews        Review[]
   tickets        Ticket[]
   trackingEvents OrderTrackingEvent[]
+  paymentSettings StorePaymentSettings?
+  deliverySettings StoreDeliverySettings?
+  profile         StoreProfile?
+  policies        StorePolicies?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
@@ -130,6 +174,11 @@ model Product {
   categoryId  String?
   category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   isActive    Boolean  @default(true)
+  // Delivery charge rule of this product. Old products use the store default.
+  deliveryChargeMode  DeliveryChargeMode  @default(STORE_DEFAULT)
+  // Paisa. Used only when deliveryChargeMode is CUSTOM.
+  deliveryCharge      Int?
+  deliveryAppliesTo   DeliveryAppliesTo   @default(BOTH)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -220,8 +269,28 @@ model Order {
   address       String
   note          String?
   subtotal      Int
+  // Delivery charge saved at order time (paisa). total includes it.
+  deliveryCharge Int      @default(0)
   total         Int
   status        OrderStatus @default(PENDING)
+  // COD is the default; old orders become COD + PENDING.
+  paymentMethod  PaymentMethod @default(COD)
+  paymentStatus  PaymentStatus @default(PENDING)
+  // Safepay tracker token (track_...). Null for COD orders.
+  safepayTracker String?
+  paidAt         DateTime?
+  // COD orders: secret token in the confirmation email link.
+  // Null for Safepay orders and old orders.
+  confirmToken String? @unique
+  // COD orders: deadline to confirm (createdAt + 24 hours).
+  // Null for Safepay orders and old orders (old orders never auto-cancel).
+  confirmExpiresAt DateTime?
+  // Safepay orders: deadline to finish payment (createdAt + 15 minutes).
+  // Null for COD orders. A retry never extends it.
+  paymentExpiresAt DateTime?
+  // True when a verified payment arrives after the order was cancelled
+  // because the payment window expired. The owner must review or refund.
+  paidAfterExpiry Boolean @default(false)
   // The day the shop expects to deliver. Shown to the customer.
   expectedDeliveryAt DateTime?
   items         OrderItem[]
@@ -233,6 +302,25 @@ model Order {
 
   @@unique([storeId, orderNumber])
   @@index([storeId])
+  @@index([safepayTracker])
+  @@index([paymentExpiresAt])
+  @@index([confirmExpiresAt])
+}
+
+// Payment settings of ONE store (1:1 with Store).
+// Secrets are saved encrypted with AES-256-GCM, never in plain text.
+model StorePaymentSettings {
+  id                    String      @id @default(cuid())
+  storeId               String      @unique
+  store                 Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  safepayEnabled        Boolean     @default(false)
+  safepayMode           SafepayMode @default(SANDBOX)
+  safepayPublicKey      String?
+  safepaySecretKeyEnc   String?
+  safepayWebhookSecretEnc String?
+  codEnabled            Boolean     @default(true)
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
 }
 
 // One update in an order's delivery timeline, for example "Packed"
@@ -412,6 +500,57 @@ model Ticket {
 
   @@index([storeId])
   @@index([customerId])
+}
+
+// Delivery settings of ONE store (1:1 with Store).
+// Added later, so default values keep old stores unchanged (delivery off).
+model StoreDeliverySettings {
+  id                    String              @id @default(cuid())
+  storeId               String              @unique
+  store                 Store               @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  deliveryEnabled       Boolean             @default(false)
+  // Paisa. Used by products that follow the store default.
+  defaultDeliveryCharge Int                 @default(0)
+  // Paisa. Subtotal at or above this gives free store-default delivery.
+  freeDeliveryThreshold Int?
+  defaultAppliesTo      DeliveryAppliesTo   @default(BOTH)
+  combineMode           DeliveryCombineMode @default(HIGHEST)
+  deliveryNote          String?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+}
+
+// Public info of ONE store (1:1 with Store): about text, contacts and socials.
+model StoreProfile {
+  id            String   @id @default(cuid())
+  storeId       String   @unique
+  store         Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  aboutText     String?  @db.Text
+  contactEmail  String?
+  contactPhone  String?
+  // Digits only, for the https://wa.me/<digits> link.
+  whatsappNumber String?
+  address       String?
+  facebookUrl   String?
+  instagramUrl  String?
+  tiktokUrl     String?
+  youtubeUrl    String?
+  xUrl          String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Store policies written by the owner (1:1 with Store). Plain text only.
+model StorePolicies {
+  id             String   @id @default(cuid())
+  storeId        String   @unique
+  store          Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  refundPolicy   String?  @db.Text
+  shippingPolicy String?  @db.Text
+  privacyPolicy  String?  @db.Text
+  termsPolicy    String?  @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }
 
 // One line of an order. Name, price and variant are a snapshot:

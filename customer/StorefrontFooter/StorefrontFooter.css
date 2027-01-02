@@ -1,0 +1,149 @@
+/* Storefront footer. Own color tokens, because it sits outside the page main.
+   They match the storefront light/dark theme. */
+.sff {
+  --sff-bg: #f6f4ee;
+  --sff-card: #ffffff;
+  --sff-line: #e2dbcf;
+  --sff-text: #18211d;
+  --sff-muted: #66726c;
+  --sff-chip: #f0ede5;
+
+  border-top: 1px solid var(--sff-line);
+  background: var(--sff-bg);
+  color: var(--sff-text);
+  padding: 48px 32px 28px;
+}
+
+html[data-storefront-theme='dark'] .sff {
+  --sff-bg: #101111;
+  --sff-card: #191b1b;
+  --sff-line: #2b2e2e;
+  --sff-text: #f2f4f3;
+  --sff-muted: #a3a9a7;
+  --sff-chip: #242626;
+}
+
+.sff-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sff-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sff-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sff-heading {
+  margin: 0 0 4px;
+  color: var(--sff-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sff-link {
+  color: var(--sff-text);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.sff-link:hover {
+  color: var(--sff-muted);
+  text-decoration: underline;
+}
+
+.sff-delivery-note {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--sff-line);
+  border-radius: 10px;
+  background: var(--sff-card);
+  color: var(--sff-text);
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.sff-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sff-social {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--sff-line);
+  border-radius: 50%;
+  background: var(--sff-card);
+  color: var(--sff-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sff-social:hover {
+  border-color: var(--sff-text);
+}
+
+.sff-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sff-line);
+}
+
+.sff-copy {
+  margin: 0;
+  color: var(--sff-muted);
+  font-size: 12.5px;
+}
+
+.sff-payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.sff-payment {
+  padding: 4px 10px;
+  border: 1px solid var(--sff-line);
+  border-radius: 999px;
+  background: var(--sff-chip);
+  color: var(--sff-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .sff-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .sff {
+    padding: 36px 20px 24px;
+  }
+
+  .sff-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

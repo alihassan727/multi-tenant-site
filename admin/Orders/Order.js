@@ -5,6 +5,7 @@ import OrderTimeline from '../../shared/OrderTimeline/OrderTimeline'
 import { requireStore } from '../../backend/store/require-store'
 import { getOrder } from '../../backend/order/get-order'
 import { formatPrice } from '../../backend/product/format-price'
+import { paymentMethodLabel, paymentStatusLabel } from '../../backend/payment/payment-labels'
 import './Orders.css'
 import '../Products/Products.css'
 import '../Products/ProductOptions.css'
@@ -41,6 +42,19 @@ export default async function OrderPage({ params }) {
         <p className="dash-sub">{formatDate(order.createdAt)}</p>
       </header>
 
+      {order.paidAfterExpiry ? (
+        <div className="order-review-alert" role="alert">
+          <p className="order-review-title">
+            Paid after expiry — needs manual review/refund
+          </p>
+          <p className="order-review-text">
+            This order was cancelled when the 15 minute payment window expired
+            and its stock was returned. A verified payment arrived later. Refund
+            the customer, or fulfil the order manually if stock is available.
+          </p>
+        </div>
+      ) : null}
+
       <div className="order-grid">
         <section className="order-block">
           <h2 className="order-block-title">Items</h2>
@@ -73,6 +87,20 @@ export default async function OrderPage({ params }) {
             </tbody>
           </table>
 
+          <div className="order-summary">
+            <div className="order-summary-row">
+              <span>Subtotal</span>
+              <span>{formatPrice(order.subtotal)}</span>
+            </div>
+            <div className="order-summary-row">
+              <span>Delivery</span>
+              <span>
+                {order.deliveryCharge > 0
+                  ? formatPrice(order.deliveryCharge)
+                  : 'Free'}
+              </span>
+            </div>
+          </div>
           <div className="order-total-row">
             <span>Total</span>
             <span>{formatPrice(order.total)}</span>
@@ -88,6 +116,30 @@ export default async function OrderPage({ params }) {
           ) : null}
           <p className="order-info">{order.address}</p>
           {order.note ? <p className="order-info">Note: {order.note}</p> : null}
+        </section>
+
+        <section className="order-block">
+          <h2 className="order-block-title">Payment</h2>
+          <p className="order-info">{paymentMethodLabel(order.paymentMethod)}</p>
+          <p className="order-info">
+            Status: {paymentStatusLabel(order.paymentStatus)}
+          </p>
+          {order.paidAt ? (
+            <p className="order-info">Paid on {formatDate(order.paidAt)}</p>
+          ) : null}
+          {order.paymentMethod === 'SAFEPAY' && order.paymentExpiresAt ? (
+            <p className="order-info">
+              Payment window ends: {formatDate(order.paymentExpiresAt)}
+            </p>
+          ) : null}
+          {order.paidAfterExpiry ? (
+            <p className="order-review-note">
+              Paid after expiry — flagged for manual review/refund
+            </p>
+          ) : null}
+          {order.safepayTracker ? (
+            <p className="order-pay-tracker">Tracker: {order.safepayTracker}</p>
+          ) : null}
         </section>
 
         <section className="order-block">

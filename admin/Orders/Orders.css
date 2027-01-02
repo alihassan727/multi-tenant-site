@@ -108,6 +108,20 @@
   white-space: nowrap;
 }
 
+/* Late payment (after expiry) needs the owner's attention. */
+.orders-review-flag {
+  margin: 4px 0 0;
+  color: var(--error);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orders-pay-state {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 /* Status pill, one colour per state. */
 .order-pill {
   display: inline-block;
@@ -192,6 +206,41 @@
   white-space: pre-line;
 }
 
+.order-pay-tracker {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.order-review-alert {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius);
+  background: var(--error-soft);
+}
+
+.order-review-title {
+  margin: 0 0 4px;
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.order-review-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.order-review-note {
+  margin: 6px 0 0;
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .order-items {
   width: 100%;
   border-collapse: collapse;
@@ -234,11 +283,32 @@
   text-align: right;
 }
 
+.order-summary {
+  margin-top: 10px;
+  padding: 10px 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.order-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.order-summary-row span:last-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .order-total-row {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   padding: 14px 10px 0;
+  margin-top: 10px;
   border-top: 1px solid var(--border);
   font-weight: 700;
 }

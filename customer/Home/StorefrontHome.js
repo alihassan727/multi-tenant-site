@@ -7,6 +7,7 @@ import { formatSaleRange, salePrice } from '../../backend/sale/sale-price'
 import { salePercentsFromSales } from '../../backend/sale/sale-percent'
 import StoreLogo from '../../shared/StoreLogo/StoreLogo'
 import StorefrontNav from '../StorefrontNav/StorefrontNav'
+import FilterMenu from '../FilterMenu/FilterMenu'
 import { storeThemeStyle } from '../StorefrontTheme/StorefrontTheme'
 import Pagination from '../../shared/Pagination/Pagination'
 import { paginate, readPage } from '../../backend/pagination'
@@ -72,20 +73,6 @@ export default async function StorefrontPage({ params, searchParams }) {
   // Product grid is paged: 8 cards per page.
   const paged = paginate(products, readPage(searchParams), 8)
 
-  // A link that adds or removes one filter value.
-  function filterHref(valueId) {
-    const next = selectedIds.includes(valueId)
-      ? selectedIds.filter((id) => id !== valueId)
-      : [...selectedIds, valueId]
-
-    const search = new URLSearchParams()
-    if (categoryId) search.set('category', categoryId)
-    next.forEach((id) => search.append('f', id))
-
-    const query = search.toString()
-    return `${query ? `?${query}` : ''}#products`
-  }
-
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || ''
   const storeAddress = `${store.slug}.${rootDomain}`
 
@@ -93,7 +80,9 @@ export default async function StorefrontPage({ params, searchParams }) {
     store.heroTitle || store.heroSubtitle || store.heroImageUrl
   )
   const hasButton = Boolean(store.heroButtonLabel && store.heroButtonHref)
-  const hasFilters = store.filters.some((filter) => filter.values.length)
+  const usableFilters = store.filters.filter(
+    (filter) => filter.values.length
+  )
   const banner = store.ads[0] || null
 
   return (
@@ -237,32 +226,13 @@ export default async function StorefrontPage({ params, searchParams }) {
           ) : null}
         </div>
 
-        {hasFilters ? (
-          <div className="sf-filters">
-            {store.filters
-              .filter((filter) => filter.values.length)
-              .map((filter) => (
-                <div className="sf-filter-group" key={filter.id}>
-                  <span className="sf-filter-name">{filter.name}</span>
-                  <div className="sf-filter-values">
-                    {filter.values.map((value) => {
-                      const active = selectedIds.includes(value.id)
-                      return (
-                        <a
-                          className={`sf-chip ${active ? 'is-on' : ''}`}
-                          key={value.id}
-                          href={filterHref(value.id)}
-                          aria-pressed={active}
-                        >
-                          {value.label}
-                        </a>
-                      )
-                    })}
-                  </div>
-                </div>
-              ))}
-          </div>
-        ) : null}
+        <FilterMenu
+          filters={usableFilters}
+          selectedIds={selectedIds}
+          categoryId={categoryId}
+          basePath={`/store/${store.slug}`}
+          hash="#products"
+        />
 
         {products.length === 0 ? (
           <div className="sf-empty">
@@ -387,18 +357,6 @@ export default async function StorefrontPage({ params, searchParams }) {
           </div>
         </section>
       ) : null}
-
-      <footer className="sf-footer">
-        <div className="sf-footer-inner">
-          <div>
-            <p className="sf-footer-name">{store.name}</p>
-            <p className="sf-footer-address">{storeAddress}</p>
-          </div>
-          <a className="sf-footer-link" href="#products">
-            All products
-          </a>
-        </div>
-      </footer>
     </main>
   )
 }

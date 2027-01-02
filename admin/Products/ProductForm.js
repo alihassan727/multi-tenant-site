@@ -46,6 +46,24 @@ const schema = z.object({
   categoryId: z.string(),
   filterValueIds: z.array(z.string()),
   isActive: z.boolean(),
+  deliveryChargeMode: z.enum(['STORE_DEFAULT', 'CUSTOM', 'FREE']),
+  deliveryCharge: z.string().trim(),
+  deliveryAppliesTo: z.enum(['COD', 'ONLINE', 'BOTH']),
+}).superRefine((values, ctx) => {
+  if (values.deliveryChargeMode !== 'CUSTOM') return
+  const amount = Number(values.deliveryCharge)
+  if (
+    !values.deliveryCharge ||
+    !Number.isFinite(amount) ||
+    amount < 0 ||
+    amount > 100000
+  ) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['deliveryCharge'],
+      message: 'Enter a custom delivery charge, for example 200 or 150.50.',
+    })
+  }
 })
 
 // Turns saved options into the shape the editor uses.
@@ -70,6 +88,7 @@ export default function ProductForm({ product = null, categories = [], filters =
     register,
     control,
     handleSubmit,
+    watch,
     formState: { isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
@@ -86,8 +105,19 @@ export default function ProductForm({ product = null, categories = [], filters =
           ? product.filterValueIds
           : [],
       isActive: product ? product.isActive : true,
+      deliveryChargeMode: product
+        ? product.deliveryChargeMode || 'STORE_DEFAULT'
+        : 'STORE_DEFAULT',
+      deliveryCharge:
+        product && product.deliveryCharge !== null && product.deliveryCharge !== undefined
+          ? String(product.deliveryCharge / 100)
+          : '',
+      deliveryAppliesTo:
+        product && product.deliveryAppliesTo ? product.deliveryAppliesTo : 'BOTH',
     },
   })
+
+  const deliveryMode = watch('deliveryChargeMode')
 
   async function onSubmit(values) {
     if (!lock.tryLock()) return
@@ -111,6 +141,13 @@ export default function ProductForm({ product = null, categories = [], filters =
       // Chosen filter values, checked again on the server.
       filterValueIds: values.filterValueIds,
       isActive: values.isActive,
+      deliveryChargeMode: values.deliveryChargeMode,
+      // The amount is typed in rupees and sent in paisa, like the price.
+      deliveryCharge:
+        values.deliveryChargeMode === 'CUSTOM'
+          ? Math.round(Number(values.deliveryCharge) * 100)
+          : null,
+      deliveryAppliesTo: values.deliveryAppliesTo,
     }
 
     const result = editing
@@ -147,6 +184,83 @@ export default function ProductForm({ product = null, categories = [], filters =
           maxLength={80}
           {...register('name')}
         />
+      </div>
+
+      <div className="product-delivery">
+        <p className="product-label">Delivery charges</p>
+        <p className="product-hint">
+          How delivery is charged for this product. Store default follows the
+          Delivery page of your dashboard.
+        </p>
+        <div className="product-delivery-modes">
+          <label className="product-delivery-mode">
+            <input
+              type="radio"
+              value="STORE_DEFAULT"
+              {...register('deliveryChargeMode')}
+            />
+            <span>
+              <strong>Use store default</strong>
+              <small>Follow the delivery settings of your store.</small>
+            </span>
+          </label>
+          <label className="product-delivery-mode">
+            <input
+              type="radio"
+              value="CUSTOM"
+              {...register('deliveryChargeMode')}
+            />
+            <span>
+              <strong>Custom charge</strong>
+              <small>Set a fixed delivery charge for this product.</small>
+            </span>
+          </label>
+          <label className="product-delivery-mode">
+            <input
+              type="radio"
+              value="FREE"
+              {...register('deliveryChargeMode')}
+            />
+            <span>
+              <strong>Free delivery</strong>
+              <small>No delivery charge for this product.</small>
+            </span>
+          </label>
+        </div>
+
+        {deliveryMode === 'CUSTOM' ? (
+          <div className="product-row product-delivery-custom">
+            <div className="product-field">
+              <label className="product-label" htmlFor="productDeliveryCharge">
+                Delivery charge
+              </label>
+              <input
+                id="productDeliveryCharge"
+                className="product-input"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="200"
+                {...register('deliveryCharge')}
+              />
+              <p className="product-hint">In rupees, for example 200 or 150.50.</p>
+            </div>
+            <div className="product-field">
+              <label className="product-label" htmlFor="productDeliveryAppliesTo">
+                Apply charge on
+              </label>
+              <select
+                id="productDeliveryAppliesTo"
+                className="product-input"
+                {...register('deliveryAppliesTo')}
+              >
+                <option value="BOTH">Both (COD and online)</option>
+                <option value="COD">COD only</option>
+                <option value="ONLINE">Online payment only</option>
+              </select>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <div className="product-row">

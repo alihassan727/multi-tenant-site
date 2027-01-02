@@ -1,0 +1,49 @@
+/* Delivery settings page. Reuses the store form card. */
+.delivery-form {
+  max-width: 720px;
+}
+
+.delivery-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.delivery-check input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.delivery-check span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.delivery-check strong {
+  font-size: 14px;
+}
+
+.delivery-check small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.delivery-row {
+  display: flex;
+  gap: 14px;
+}
+
+.delivery-row .store-form-field {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .delivery-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

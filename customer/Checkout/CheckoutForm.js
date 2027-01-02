@@ -1,11 +1,14 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { createOrder } from '../../backend/order/create-order'
+import { previewDelivery } from '../../backend/delivery/preview-delivery'
+import { startSafepayCheckout } from '../../backend/payment/start-safepay-checkout'
 import { useCart } from '../Cart/CartContext'
 import { formatPrice } from '../../backend/product/format-price'
 import {
@@ -22,10 +25,59 @@ const schema = z.object({
   note: z.string().trim(),
 })
 
-export default function CheckoutForm({ storeSlug, storeId, customer }) {
+export default function CheckoutForm({
+  storeSlug,
+  storeId,
+  customer,
+  paymentOptions,
+  deliveryNote = '',
+}) {
   const router = useRouter()
   const { items, total, clear } = useCart()
   const base = `/store/${storeSlug}`
+
+  const codEnabled = Boolean(paymentOptions && paymentOptions.codEnabled)
+  const safepayEnabled = Boolean(paymentOptions && paymentOptions.safepayEnabled)
+  const hasMethod = codEnabled || safepayEnabled
+
+  const [paymentMethod, setPaymentMethod] = useState(
+    safepayEnabled && !codEnabled ? 'SAFEPAY' : 'COD'
+  )
+
+  // Delivery preview from the server. It is recomputed from DB data when the
+  // cart or the payment method changes. The order uses the same calculation.
+  const [preview, setPreview] = useState(null)
+  const [previewLoading, setPreviewLoading] = useState(false)
+  const activeMethod = hasMethod ? paymentMethod : 'COD'
+  const itemsKey = items
+    .map((item) => `${item.productId}:${item.quantity}`)
+    .join('|')
+
+  useEffect(() => {
+    let cancelled = false
+    setPreviewLoading(true)
+
+    previewDelivery(
+      storeSlug,
+      items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
+      activeMethod
+    )
+      .then((result) => {
+        if (!cancelled && result && result.ok) setPreview(result)
+      })
+      .catch(() => {
+        // Keep the old preview when the request fails.
+      })
+      .finally(() => {
+        if (!cancelled) setPreviewLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+    // itemsKey stands for the cart lines of items.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [itemsKey, activeMethod, storeSlug])
 
   const {
     register,
@@ -48,6 +100,8 @@ export default function CheckoutForm({ storeSlug, storeId, customer }) {
       return
     }
 
+    const method = hasMethod ? paymentMethod : 'COD'
+
     const result = await createOrder(storeSlug, {
       items: items.map((item) => ({
         productId: item.productId,
@@ -61,6 +115,7 @@ export default function CheckoutForm({ storeSlug, storeId, customer }) {
         address: values.address,
         note: values.note,
       },
+      paymentMethod: method,
     })
 
     if (!result || !result.ok) {
@@ -68,10 +123,34 @@ export default function CheckoutForm({ storeSlug, storeId, customer }) {
       return
     }
 
+    // The order exists and stock is reserved, so the cart can be emptied now.
     clear()
-    toast.success(`Order #${result.orderNumber} placed.`)
+
     const token = result.trackingToken ? `?token=${encodeURIComponent(result.trackingToken)}` : ''
-    router.push(`${base}/order/${result.orderId}${token}`)
+    const orderUrl = `${base}/order/${result.orderId}${token}`
+
+    if (result.paymentMethod === 'SAFEPAY') {
+      const payment = await startSafepayCheckout(
+        storeSlug,
+        result.orderId,
+        result.trackingToken || ''
+      )
+
+      if (payment && payment.ok && payment.checkoutUrl) {
+        toast.success(`Order #${result.orderNumber} placed. Opening Safepay...`)
+        window.location.href = payment.checkoutUrl
+        return
+      }
+
+      toast.error((payment && payment.error) || 'Could not start Safepay checkout.')
+      toast.message('Your order is saved. Use "Pay now" on the order page to try again.')
+      router.push(orderUrl)
+      router.refresh()
+      return
+    }
+
+    toast.success(`Order #${result.orderNumber} placed.`)
+    router.push(orderUrl)
     router.refresh()
   }
 
@@ -141,13 +220,103 @@ export default function CheckoutForm({ storeSlug, storeId, customer }) {
           />
         </div>
 
-        <div className="checkout-summary">
-          <span>Total</span>
-          <span>{formatPrice(total)}</span>
+        {!hasMethod ? (
+          <p className="checkout-error">
+            This store has not enabled any payment method yet. Please contact the
+            store.
+          </p>
+        ) : (
+          <div className="checkout-field">
+            <span className="checkout-label">Payment method</span>
+            <div className="checkout-methods">
+              {codEnabled ? (
+                <label
+                  className={`checkout-method${paymentMethod === 'COD' ? ' is-active' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="COD"
+                    checked={paymentMethod === 'COD'}
+                    onChange={() => setPaymentMethod('COD')}
+                  />
+                  <span>
+                    <strong>Cash on delivery</strong>
+                    <small>Pay when the order arrives.</small>
+                  </span>
+                </label>
+              ) : null}
+
+              {safepayEnabled ? (
+                <label
+                  className={`checkout-method${paymentMethod === 'SAFEPAY' ? ' is-active' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="SAFEPAY"
+                    checked={paymentMethod === 'SAFEPAY'}
+                    onChange={() => setPaymentMethod('SAFEPAY')}
+                  />
+                  <span>
+                    <strong>Pay online with Safepay</strong>
+                    <small>Card or wallet. You will go to Safepay&apos;s secure page.</small>
+                  </span>
+                </label>
+              ) : null}
+            </div>
+          </div>
+        )}
+
+        <div className="checkout-summary-lines">
+          <div className="checkout-summary-line">
+            <span>Subtotal</span>
+            <span>{preview ? formatPrice(preview.subtotal) : '...'}</span>
+          </div>
+          <div className="checkout-summary-line">
+            <span>Delivery</span>
+            <span>
+              {preview
+                ? preview.deliveryCharge > 0
+                  ? formatPrice(preview.deliveryCharge)
+                  : 'Free'
+                : '...'}
+            </span>
+          </div>
+          {preview && preview.amountToFreeDelivery > 0 ? (
+            <p className="checkout-summary-hint">
+              Add {formatPrice(preview.amountToFreeDelivery)} more for free delivery.
+            </p>
+          ) : null}
         </div>
 
-        <button className="checkout-button" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Placing order...' : 'Place order'}
+        <div className="checkout-summary">
+          <span>Total</span>
+          <span>
+            {preview ? formatPrice(preview.total) : formatPrice(total)}
+          </span>
+        </div>
+
+        {(preview && preview.deliveryNote) || deliveryNote ? (
+          <p className="checkout-delivery-note">
+            {(preview && preview.deliveryNote) || deliveryNote}
+          </p>
+        ) : null}
+
+        {previewLoading ? (
+          <p className="checkout-summary-loading">Updating totals...</p>
+        ) : null}
+
+        <button
+          className="checkout-button"
+          type="submit"
+          disabled={isSubmitting || !hasMethod}
+        >
+          {isSubmitting
+            ? 'Placing order...'
+            : paymentMethod === 'SAFEPAY' && safepayEnabled
+              ? 'Place order and pay'
+              : 'Place order'}
         </button>
       </form>
     </div>

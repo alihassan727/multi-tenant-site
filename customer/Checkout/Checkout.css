@@ -6,6 +6,19 @@
 .checkout-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--card); color: var(--text); font-size: 15px; font-family: inherit; }
 .checkout-input:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
 .checkout-error { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--error-border); border-radius: var(--radius-sm); background: var(--error-soft); color: var(--error); font-size: 13.5px; font-weight: 600; }
+.checkout-methods { display: flex; flex-direction: column; gap: 8px; }
+.checkout-method { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--card); cursor: pointer; }
+.checkout-method.is-active { border-color: var(--primary); box-shadow: var(--ring); }
+.checkout-method input { margin-top: 3px; accent-color: var(--primary); }
+.checkout-method span { display: flex; flex-direction: column; gap: 2px; }
+.checkout-method strong { font-size: 14px; }
+.checkout-method small { color: var(--muted); font-size: 12.5px; }
+.checkout-summary-lines { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.checkout-summary-line { display: flex; justify-content: space-between; margin: 4px 0; color: var(--muted); font-size: 14px; }
+.checkout-summary-line span:last-child { color: var(--text); font-weight: 600; }
+.checkout-summary-hint { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+.checkout-summary-loading { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+.checkout-delivery-note { margin: 0 0 14px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-soft); color: var(--text); font-size: 13px; white-space: pre-line; }
 .checkout-summary { display: flex; justify-content: space-between; margin: 12px 0 16px; font-size: 18px; font-weight: 700; }
 .checkout-button { width: 100%; padding: 13px 14px; border: none; border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--btn-text); font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
 .checkout-button:hover:not(:disabled) { background: var(--btn-bg-hover); color: var(--btn-text-hover); }

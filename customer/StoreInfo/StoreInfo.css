@@ -1,0 +1,137 @@
+/* Storefront info pages: about, contact, policies. Uses storefront tokens. */
+.sinfo-card {
+  width: calc(100% - 40px);
+  max-width: 860px;
+  margin: 34px auto 90px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.sinfo-title {
+  margin: 0 0 14px;
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+
+.sinfo-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sinfo-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.sinfo-policy-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sinfo-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sinfo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sinfo-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sinfo-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sinfo-value,
+.sinfo-value-link {
+  font-size: 15px;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sinfo-value-link:hover {
+  color: var(--hover-accent);
+  text-decoration: underline;
+}
+
+.sinfo-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.sinfo-whatsapp:hover {
+  background: var(--btn-bg-hover);
+  color: var(--btn-text-hover);
+}
+
+.sinfo-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sinfo-social {
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sinfo-social:hover {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+}
+
+.sinfo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.sinfo-link {
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .sinfo-card {
+    margin: 24px auto 56px;
+    padding: 18px;
+  }
+}

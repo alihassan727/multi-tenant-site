@@ -1,0 +1,31 @@
+/* Store info form. Reuses the store form card. */
+.storeinfo-form {
+  max-width: 720px;
+}
+
+.storeinfo-row {
+  display: flex;
+  gap: 14px;
+}
+
+.storeinfo-row .store-form-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.storeinfo-heading {
+  margin: 6px 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.storeinfo-hint {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .storeinfo-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

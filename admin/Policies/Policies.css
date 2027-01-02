@@ -1,0 +1,39 @@
+/* Policies editor. Reuses the store form card. */
+.policies-form {
+  max-width: 820px;
+}
+
+.policies-field {
+  margin-bottom: 20px;
+}
+
+.policies-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.policies-template {
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.policies-template:hover {
+  border-color: var(--primary-strong);
+  color: var(--primary-strong);
+}
+
+.policies-textarea {
+  min-height: 180px;
+  font-family: inherit;
+  line-height: 1.5;
+}

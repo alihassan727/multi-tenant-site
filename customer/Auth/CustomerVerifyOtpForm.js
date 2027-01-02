@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -23,7 +24,18 @@ const schema = z.object({
 export default function CustomerVerifyOtpForm({ storeSlug, storeId, email, name }) {
   const supabase = createClient()
   const lock = useFormLock()
+  const resendLock = useFormLock()
+  const [resending, setResending] = useState(false)
+  // Start at 60 so the user waits before sending another code.
+  const [cooldown, setCooldown] = useState(60)
   const base = `/store/${storeSlug}`
+
+  // Wait 60 seconds between resends, so Supabase rate limits are not hit.
+  useEffect(() => {
+    if (cooldown <= 0) return
+    const timer = setTimeout(() => setCooldown(cooldown - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [cooldown])
 
   const {
     register,
@@ -63,16 +75,25 @@ export default function CustomerVerifyOtpForm({ storeSlug, storeId, email, name 
   }
 
   async function handleResend() {
+    if (cooldown > 0 || resending) return
+    if (!resendLock.tryLock()) return
+
+    setResending(true)
+
     const { error: resendError } = await supabase.auth.resend({
       type: 'signup',
       email,
     })
+
+    setResending(false)
+    resendLock.release()
 
     if (resendError) {
       toast.error(resendError.message)
       return
     }
 
+    setCooldown(60)
     toast.success('A new code was sent to your email.')
   }
 
@@ -118,9 +139,20 @@ export default function CustomerVerifyOtpForm({ storeSlug, storeId, email, name 
 
       <p className="cverify-footer">
         Did not get the email?{' '}
-        <button className="cverify-link" type="button" onClick={handleResend}>
-          Send a new code
+        <button
+          className="cverify-link"
+          type="button"
+          onClick={handleResend}
+          disabled={resending || cooldown > 0}
+        >
+          {resending ? 'Sending...' : 'Send a new code'}
         </button>
+      </p>
+
+      <p className="cverify-timer">
+        {cooldown > 0
+          ? `You can send a new code in ${cooldown}s.`
+          : 'You can send a new code now.'}
       </p>
     </div>
   )

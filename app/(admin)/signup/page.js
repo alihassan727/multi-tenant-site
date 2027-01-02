@@ -1,5 +1,6 @@
 import SignupForm from '../../../admin/Auth/SignupForm'
 import SiteNav from '../../../shared/SiteNav/SiteNav'
+import PlatformFooter from '../../../shared/PlatformFooter/PlatformFooter'
 import { redirectIfLoggedIn } from '../../../backend/auth/redirect-if-logged-in'
 import '../../../shared/PasswordInput/PasswordInput.css'
 import '../../../shared/DarkPage.css'
@@ -16,6 +17,7 @@ export default async function SignupPage() {
     <main className="dark-shell auth-shell">
       <SiteNav />
       <SignupForm />
+      <PlatformFooter />
     </main>
   )
 }

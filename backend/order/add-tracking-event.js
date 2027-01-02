@@ -48,6 +48,14 @@ export async function addTrackingEvent(orderId, input) {
     return { ok: false, error: 'This step is not allowed for this order.' }
   }
 
+  // Admin confirms an unpaid Safepay order (for example when the webhook was
+  // missed but the money arrived). Mark it paid so it leaves "Awaiting
+  // payment" and the expiry cron never cancels it.
+  const confirmingUnpaidSafepay =
+    status === 'CONFIRMED' &&
+    order.paymentMethod === 'SAFEPAY' &&
+    (order.paymentStatus === 'PENDING' || order.paymentStatus === 'FAILED')
+
   // A cancelled order gives its pieces back to stock (one move per product).
   const qtyByProduct = new Map()
   if (status === 'CANCELLED') {
@@ -64,7 +72,12 @@ export async function addTrackingEvent(orderId, input) {
     await prisma.$transaction(async (tx) => {
       await tx.order.update({
         where: { id: order.id },
-        data: { status },
+        data: {
+          status,
+          ...(confirmingUnpaidSafepay
+            ? { paymentStatus: 'PAID', paidAt: new Date() }
+            : {}),
+        },
       })
       await tx.orderTrackingEvent.create({
         data: {

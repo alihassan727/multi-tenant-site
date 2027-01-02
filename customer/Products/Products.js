@@ -7,6 +7,7 @@ import { salePrice } from '../../backend/sale/sale-price'
 import { salePercentsFromSales } from '../../backend/sale/sale-percent'
 import { getCategories } from '../../backend/category/get-categories'
 import StorefrontNav from '../StorefrontNav/StorefrontNav'
+import FilterMenu from '../FilterMenu/FilterMenu'
 import { storeThemeStyle } from '../StorefrontTheme/StorefrontTheme'
 import Pagination from '../../shared/Pagination/Pagination'
 import { paginate, readPage } from '../../backend/pagination'
@@ -66,7 +67,9 @@ export default async function StoreProductsPage({ params, searchParams }) {
       )
     : categoryProducts
 
-  const hasFilters = store.filters.some((filter) => filter.values.length)
+  const usableFilters = store.filters.filter(
+    (filter) => filter.values.length
+  )
   const base = `/store/${store.slug}`
   // Products are paged: 12 cards per page.
   const paged = paginate(products, readPage(searchParams), 12)
@@ -81,12 +84,6 @@ export default async function StoreProductsPage({ params, searchParams }) {
     return `${query ? `?${query}` : ''}#list`
   }
 
-  function filterHref(valueId) {
-    const next = selectedIds.includes(valueId)
-      ? selectedIds.filter((id) => id !== valueId)
-      : [...selectedIds, valueId]
-    return pageHref({ category: categoryId, values: next })
-  }
 
   return (
     <main className="storefront" style={storeThemeStyle(store)}>
@@ -129,32 +126,13 @@ export default async function StoreProductsPage({ params, searchParams }) {
           </div>
         ) : null}
 
-        {hasFilters ? (
-          <div className="sf-filters">
-            {store.filters
-              .filter((filter) => filter.values.length)
-              .map((filter) => (
-                <div className="sf-filter-group" key={filter.id}>
-                  <span className="sf-filter-name">{filter.name}</span>
-                  <div className="sf-filter-values">
-                    {filter.values.map((value) => {
-                      const active = selectedIds.includes(value.id)
-                      return (
-                        <Link
-                          className={`sf-chip ${active ? 'is-on' : ''}`}
-                          key={value.id}
-                          href={filterHref(value.id)}
-                          aria-pressed={active}
-                        >
-                          {value.label}
-                        </Link>
-                      )
-                    })}
-                  </div>
-                </div>
-              ))}
-          </div>
-        ) : null}
+        <FilterMenu
+          filters={usableFilters}
+          selectedIds={selectedIds}
+          categoryId={categoryId}
+          basePath={`${base}/products`}
+          hash="#list"
+        />
 
         {products.length === 0 ? (
           <div className="sf-empty">
@@ -232,17 +210,6 @@ export default async function StoreProductsPage({ params, searchParams }) {
           </>
         )}
       </section>
-
-      <footer className="sf-footer">
-        <div className="sf-footer-inner">
-          <div>
-            <p className="sf-footer-name">{store.name}</p>
-          </div>
-          <Link className="sf-footer-link" href={base}>
-            Back to store
-          </Link>
-        </div>
-      </footer>
     </main>
   )
 }

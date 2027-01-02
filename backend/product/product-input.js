@@ -8,6 +8,9 @@ const MAX_IMAGES = 5
 const MAX_OPTIONS = 4
 const MAX_VALUES = 20
 const MAX_FILTER_VALUES = 50
+const MAX_DELIVERY_CHARGE = 10000000 // 100,000.00 rupees in paisa
+const DELIVERY_MODES = ['STORE_DEFAULT', 'CUSTOM', 'FREE']
+const DELIVERY_APPLIES = ['COD', 'ONLINE', 'BOTH']
 
 // Keeps only http(s) links that are not empty.
 function readImages(input) {
@@ -114,6 +117,24 @@ export function readProductInput(input) {
     return { error: 'Stock must be a whole number, zero or more.' }
   }
 
+  // Delivery rule of this product. Amount is sent in paisa, like the price.
+  const deliveryChargeMode = DELIVERY_MODES.includes(input.deliveryChargeMode)
+    ? input.deliveryChargeMode
+    : 'STORE_DEFAULT'
+  let deliveryCharge = null
+  if (deliveryChargeMode === 'CUSTOM') {
+    const amount = Number(input.deliveryCharge)
+    if (!Number.isInteger(amount) || amount < 0 || amount > MAX_DELIVERY_CHARGE) {
+      return {
+        error: 'Enter a valid custom delivery charge (zero or more).',
+      }
+    }
+    deliveryCharge = amount
+  }
+  const deliveryAppliesTo = DELIVERY_APPLIES.includes(input.deliveryAppliesTo)
+    ? input.deliveryAppliesTo
+    : 'BOTH'
+
   const imageResult = readImages(input)
   if (imageResult.error) return { error: imageResult.error }
 
@@ -140,6 +161,10 @@ export function readProductInput(input) {
       price,
       stock,
       isActive,
+      deliveryChargeMode,
+      // Only CUSTOM keeps an amount; other modes show no charge.
+      deliveryCharge,
+      deliveryAppliesTo,
       categoryId,
       filterValueIds,
       // The first image is the cover, so lists can show one picture.

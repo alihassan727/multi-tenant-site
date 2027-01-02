@@ -198,6 +198,64 @@
   font-size: 14px;
 }
 
+/* Delivery charges section of the product form. */
+.product-delivery {
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+}
+
+.product-delivery .product-hint {
+  margin-bottom: 10px;
+}
+
+.product-delivery-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-delivery-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.product-delivery-mode input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.product-delivery-mode span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-delivery-mode strong {
+  font-size: 13.5px;
+}
+
+.product-delivery-mode small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.product-delivery-custom {
+  margin-top: 12px;
+}
+
+.product-delivery-custom .product-field {
+  margin-bottom: 0;
+}
+
 /* ---------- Product form ---------- */
 .product-form {
   padding: 22px;

@@ -118,17 +118,6 @@ export default async function StoreSalePage({ params }) {
           </div>
         )}
       </section>
-
-      <footer className="sf-footer">
-        <div className="sf-footer-inner">
-          <div>
-            <p className="sf-footer-name">{store.name}</p>
-          </div>
-          <Link className="sf-footer-link" href={base}>
-            Back to store
-          </Link>
-        </div>
-      </footer>
     </main>
   )
 }

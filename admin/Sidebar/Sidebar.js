@@ -7,6 +7,7 @@ import { signOut } from '../../backend/auth/sign-out'
 // Left navigation of the admin panel. Same for every store.
 const LINKS = [
   { href: '/dashboard', label: 'Overview' },
+  { href: '/dashboard/analytics', label: 'Analytics' },
   { href: '/dashboard/customize', label: 'Home page' },
   { href: '/dashboard/sales', label: 'Sales' },
   { href: '/dashboard/products', label: 'Products' },
@@ -15,6 +16,10 @@ const LINKS = [
   { href: '/dashboard/ads', label: 'Advertisements' },
   { href: '/dashboard/inventory', label: 'Inventory' },
   { href: '/dashboard/orders', label: 'Orders' },
+  { href: '/dashboard/payments', label: 'Payments' },
+  { href: '/dashboard/delivery', label: 'Delivery' },
+  { href: '/dashboard/info', label: 'Store info' },
+  { href: '/dashboard/policies', label: 'Policies' },
   { href: '/dashboard/settings', label: 'Store settings' },
 ]
 

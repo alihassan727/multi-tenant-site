@@ -1,0 +1,126 @@
+/* Payments page: reuse the store form card inside the panel. */
+.payments-panel .store-form-card {
+  width: 100%;
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.payments-section {
+  padding: 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.payments-section-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.payments-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.payments-check input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.payments-check span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.payments-check strong {
+  font-size: 14px;
+}
+
+.payments-check small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.payments-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.payments-webhook {
+  display: flex;
+  gap: 8px;
+}
+
+.payments-webhook .store-form-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.payments-copy {
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.payments-copy:hover {
+  border-color: var(--primary-strong);
+  color: var(--primary-strong);
+}
+
+.payments-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.payments-save {
+  flex: 1;
+  width: auto;
+  min-width: 180px;
+}
+
+.payments-test {
+  padding: 13px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.payments-test:hover:not(:disabled) {
+  border-color: var(--primary-strong);
+  color: var(--primary-strong);
+}
+
+.payments-test:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.payments-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}

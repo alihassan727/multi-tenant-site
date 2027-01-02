@@ -1,0 +1,153 @@
+/* Storefront filter button and its dropdown panel. */
+.sf-fmenu {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.sf-fmenu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius-pill);
+  background: var(--sf-card);
+  color: var(--sf-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.sf-fmenu-toggle:hover,
+.sf-fmenu-toggle.is-open {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+}
+
+.sf-fmenu-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.sf-fmenu-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sf-fmenu-caret {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.sf-fmenu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: min(560px, 100%);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius);
+  background: var(--sf-card);
+  box-shadow: var(--shadow-md);
+}
+
+.sf-fmenu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sf-fmenu-title {
+  color: var(--sf-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-fmenu-reset {
+  color: var(--hover-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sf-fmenu-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sf-fmenu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf-fmenu-name {
+  color: var(--sf-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-fmenu-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sf-fmenu-chip {
+  padding: 7px 13px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--radius-pill);
+  background: var(--sf-card);
+  color: var(--sf-text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.sf-fmenu-chip:hover {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+}
+
+.sf-fmenu-chip.is-on {
+  border-color: var(--primary);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.sf-fmenu-chip.is-on:hover {
+  color: var(--btn-text);
+}
+
+@media (max-width: 560px) {
+  .sf-fmenu-panel {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    max-height: none;
+  }
+}

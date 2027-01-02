@@ -13,15 +13,27 @@ function startOfToday() {
   return date
 }
 
+// Unpaid Safepay orders are not sales. Only COD orders and PAID Safepay
+// orders count in revenue, sales and order stats.
+function countedWhere(storeId) {
+  return {
+    storeId,
+    OR: [{ paymentMethod: 'COD' }, { paymentStatus: 'PAID' }],
+  }
+}
+
 // Cancelled orders are not counted as money and not as a sale.
-function paidFilter(storeId) {
-  return { storeId, status: { not: 'CANCELLED' } }
+function soldFilter(storeId) {
+  return {
+    ...countedWhere(storeId),
+    status: { not: 'CANCELLED' },
+  }
 }
 
 export async function getRevenue(storeId) {
   const result = await settleOne(
     prisma.order.aggregate({
-      where: paidFilter(storeId),
+      where: soldFilter(storeId),
       _sum: { total: true },
     })
   )
@@ -31,13 +43,13 @@ export async function getRevenue(storeId) {
 }
 
 export async function getOrderCount(storeId) {
-  return settleOne(prisma.order.count({ where: { storeId } }))
+  return settleOne(prisma.order.count({ where: countedWhere(storeId) }))
 }
 
 export async function getTodaySales(storeId) {
   const result = await settleOne(
     prisma.order.aggregate({
-      where: { ...paidFilter(storeId), createdAt: { gte: startOfToday() } },
+      where: { ...soldFilter(storeId), createdAt: { gte: startOfToday() } },
       _sum: { total: true },
       _count: { _all: true },
     })
@@ -55,7 +67,9 @@ export async function getTodaySales(storeId) {
 
 export async function getPendingOrders(storeId) {
   return settleOne(
-    prisma.order.count({ where: { storeId, status: 'PENDING' } })
+    prisma.order.count({
+      where: { ...countedWhere(storeId), status: 'PENDING' },
+    })
   )
 }
 
@@ -73,7 +87,7 @@ function formatDate(date) {
 export async function getRecentOrders(storeId) {
   const result = await settleOne(
     prisma.order.findMany({
-      where: { storeId },
+      where: countedWhere(storeId),
       orderBy: { createdAt: 'desc' },
       take: 5,
       include: { items: { select: { quantity: true } } },

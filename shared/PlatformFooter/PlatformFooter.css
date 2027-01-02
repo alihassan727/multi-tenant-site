@@ -1,0 +1,45 @@
+/* Footer of the main platform site. Dark theme tokens. */
+.pf {
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+}
+
+.pf-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px max(20px, 0px);
+}
+
+.pf-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.pf-link {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pf-link:hover {
+  color: var(--primary-strong);
+}
+
+@media (max-width: 720px) {
+  .pf-inner {
+    padding: 18px 16px;
+  }
+}

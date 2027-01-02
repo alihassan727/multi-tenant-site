@@ -16,6 +16,20 @@ function redirectWithCookies(request, response, pathname) {
 }
 
 export async function middleware(request) {
+  const pathname = request.nextUrl.pathname
+
+  // Safepay webhook: never rewrite or redirect it, on any host
+  // (main domain or store subdomain). The route checks the signature itself.
+  if (pathname.startsWith('/api/safepay/webhook/')) {
+    return NextResponse.next()
+  }
+
+  // Cron route: called by the server itself with a secret header.
+  // Never redirect or rewrite it on any host.
+  if (pathname.startsWith('/api/cron/')) {
+    return NextResponse.next()
+  }
+
   let response = NextResponse.next({ request })
   const domain = cookieDomain()
 
@@ -61,7 +75,6 @@ export async function middleware(request) {
   const host = request.headers.get('host') || ''
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || ''
   const subdomain = getSubdomain(host, rootDomain)
-  const pathname = request.nextUrl.pathname
 
   if (subdomain && !isReservedSlug(subdomain) && pathname === '/') {
     const url = request.nextUrl.clone()
